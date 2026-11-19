@@ -73,8 +73,8 @@
   <text x="408" y="206" text-anchor="middle" fill="#444444" font-size="11">허용</text>
 
   <!-- 차단 화살표 (ACL → DB, 점선) -->
-  <line x1="352" y1="228" x2="458" y2="228" stroke="#8B8B8B" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <polygon points="458,224.5 466,228 458,231.5" fill="#8B8B8B"/>
+  <line x1="352" y1="228" x2="458" y2="228" stroke="#D94141" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <polygon points="458,224.5 466,228 458,231.5" fill="#D94141"/>
   <text x="408" y="244" text-anchor="middle" fill="#444444" font-size="11">차단</text>
 
   <!-- ===== ④ 로그 확인 (vertical down) ===== -->
