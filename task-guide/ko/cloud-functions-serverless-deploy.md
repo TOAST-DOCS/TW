@@ -35,7 +35,7 @@ Cloud Functions는 서버를 직접 준비하지 않고 함수 단위로 코드�
     > [!NOTE]
     > 요청이 많고 빠른 응답이 필요하다면 **New Deployment**를 선택합니다. 인스턴스를 상시 유지해 응답이 빠른 대신, 호출이 없어도 리소스를 계속 사용합니다. 두 유형 모두 다른 함수와 자원을 나눠 쓰지만, **Pool Manager**는 CPU 사용량에 상한이 없어 다른 함수와 경합하면 실행 성능이 달라질 수 있고, **New Deployment**는 **리소스**에서 선택한 메모리 크기에 따라 CPU와 메모리 상한이 함께 정해져 그 범위 안에서 실행됩니다. 실행 성능을 일정하게 유지해야 하는 작업에는 **New Deployment**를 사용하세요.
 
-5. **리소스**, **실행 시간 제한**, **동시 실행 설정**은 기본값을 그대로 둡니다. 실행 시간 제한은 `60`초이며 최대 900초까지, 동시 실행 설정은 `1`건이며 최대 1,000건까지 지정할 수 있습니다.
+5. **리소스**, **실행 시간 제한**, **동시 실행 설정**은 기본값을 그대로 둡니다. 이 중 실행 시간 제한의 기본값은 60초(최대 900초), 동시 실행 설정의 기본값은 1건(최대 1,000건)입니다.
 
     > [!NOTE]
     > 함수 실행이 제한 시간을 넘기면 호출은 `504` 응답으로 끝납니다. 외부 API를 호출하는 함수처럼 응답이 오래 걸리는 작업은 제한 시간을 넉넉히 지정하세요.
@@ -106,7 +106,7 @@ Cloud Functions는 서버를 직접 준비하지 않고 함수 단위로 코드�
 
 - **일정 주기로 실행**: Timer 트리거를 추가하면 크론 표현식으로 지정한 주기마다 함수를 실행할 수 있습니다. 자세한 내용은 [트리거 가이드](https://docs.nhncloud.com/ko/Compute/Cloud%20Functions/ko/trigger-guide/)를 참고하세요.
 - **설정값을 코드와 분리**: 외부 서비스 인증 정보나 접속 정보를 코드에 넣지 않고 환경 변수로 등록할 수 있습니다. 자세한 내용은 [Cloud Functions 콘솔 사용 가이드](https://docs.nhncloud.com/ko/Compute/Cloud%20Functions/ko/console-guide/#function-environment-variables)를 참고하세요.
-- **로컬에서 작성한 코드 올리기**: 폴더 구조가 있는 코드는 **사용자 로컬 환경**을 선택해 ZIP 파일로 업로드합니다. 자세한 내용은 [Cloud Functions 콘솔 사용 가이드](https://docs.nhncloud.com/ko/Compute/Cloud%20Functions/ko/console-guide/#create-functions-code-writing)를 참고하세요.
+- **로컬에서 작성한 코드 올리기**: 폴더 구조가 있는 코드는 **사용자 로컬 환경**을 선택해 ZIP 파일로 업로드합니다. 자세한 내용은 [Cloud Functions 콘솔 사용 가이드](https://docs.nhncloud.com/ko/Compute/Cloud%20Functions/ko/console-guide/#create-functions)를 참고하세요.
 
 ## 리소스 정리하기
 
