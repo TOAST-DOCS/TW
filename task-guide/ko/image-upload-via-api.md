@@ -4,7 +4,7 @@
 
 이미지는 운영체제와 애플리케이션을 담은 가상 디스크로, 인스턴스의 루트 블록 스토리지를 생성하는 데 사용됩니다. Image는 이 이미지를 생성하고 관리하는 서비스로, 이미지 유형에는 NHN Cloud가 제공하는 공용 이미지와 사용자가 만든 개인 이미지가 있습니다.
 
-온프레미스나 다른 클라우드에서 쓰던 가상 머신 이미지를 NHN Cloud에서 사용하려면 이미지 파일을 직접 등록해야 합니다. 이미지 파일 등록은 콘솔에서 지원하지 않으며, Image API로만 할 수 있습니다. 등록은 빈 이미지를 먼저 만든 다음 그 이미지에 파일을 올리는 두 단계로 진행합니다. 등록한 이미지에 **사용 대상 서비스** 속성을 설정하면, 인스턴스로 만든 개인 이미지와 같은 방식으로 인스턴스를 생성할 수 있습니다.
+온프레미스나 다른 클라우드에서 쓰던 가상 머신 이미지를 NHN Cloud에서 사용하려면 이미지 파일을 직접 등록해야 합니다. 이미지 파일 등록은 콘솔에서 지원하지 않으며, Image API로만 할 수 있습니다. 등록은 빈 이미지를 먼저 만든 다음 그 이미지에 파일을 올리는 두 단계로 진행합니다. 등록한 이미지는 인스턴스로 만든 개인 이미지와 같은 방식으로 인스턴스 생성에 사용할 수 있습니다.
 
 여기에서는 qcow2 형식의 이미지 파일을 Image API로 등록하고, 콘솔에서 인스턴스 생성에 필요한 이미지 속성을 설정한 다음, 등록한 이미지로 인스턴스를 생성해 정상적으로 부팅되는지 확인하는 방법을 살펴봅니다.
 
@@ -31,7 +31,7 @@
     | 시리얼 콘솔 | 커널 옵션에 `console=tty0 console=ttyS0,115200n8` 추가 | 콘솔의 **시리얼 콘솔 연결**과 **로그 보기** 기능이 동작하는 데 필요합니다. 부트로더(GRUB) 설정의 커널 옵션에 추가합니다. |
     | machine-id | 초기화 | 같은 이미지로 만든 인스턴스끼리 machine-id가 중복되지 않도록 비워 둡니다. 절차는 [Linux machine-id 초기화 가이드](https://docs.nhncloud.com/ko/Compute/Image/ko/console-guide/#guide-for-initialization-of-linux-machine-id)를 참고하세요. |
 - API 호출을 위해 `curl`이 설치된 터미널 환경이 필요합니다.
-- 등록한 이미지로 인스턴스를 생성해 확인하려면 인스턴스에 연결할 VPC와 서브넷, 키페어가 필요합니다. 기본 인프라 서비스를 처음 사용한다면 [Instance 콘솔 사용 가이드]([https://docs.nhncloud.com/ko/Compute/Instance/ko/console-guide/](https://docs.nhncloud.com/ko/Compute/Instance/ko/console-guide/#create-instances)))를 참고하세요.
+- 등록한 이미지로 인스턴스를 생성해 확인하려면 인스턴스에 연결할 VPC와 서브넷, 키페어가 필요합니다. 기본 인프라 서비스를 처음 사용한다면 [Instance 콘솔 사용 가이드](https://docs.nhncloud.com/ko/Compute/Instance/ko/console-guide/#create-instances)를 참고하세요.
 
 ## 토큰 발급하기
 
