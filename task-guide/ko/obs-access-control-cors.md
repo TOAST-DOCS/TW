@@ -16,7 +16,7 @@ Object Storage는 데이터를 오브젝트 단위로 저장하는 스토리지 
 
 - NHN Cloud 콘솔에서 Object Storage 서비스가 활성화되어 있어야 합니다.
 - 설정할 컨테이너와 요청해 볼 오브젝트를 준비합니다. 컨테이너가 없다면 **Storage > Object Storage**에서 **+ 컨테이너 생성**을 클릭해 만들고, 컨테이너 **이름**을 클릭해 들어간 뒤 **객체 업로드**로 이미지나 텍스트 파일 하나를 올립니다. 자세한 내용은 Object Storage 콘솔 사용 가이드의 [컨테이너 생성](https://docs.nhncloud.com/ko/Storage/Object%20Storage/ko/console-guide/#create-container)과 [오브젝트 업로드](https://docs.nhncloud.com/ko/Storage/Object%20Storage/ko/console-guide/#upload-object)를 참고하세요.
-- 컨테이너의 접근 정책을 확인합니다. 이 가이드는 로그인 없이 오브젝트를 읽을 수 있는 **PUBLIC** 컨테이너를 기준으로 합니다. PRIVATE 컨테이너는 스크립트가 요청할 때마다 인증 토큰을 함께 보내야 합니다. 접근 정책을 바꾸는 방법은 [접근 정책 설정 가이드](https://docs.nhncloud.com/ko/Storage/Object%20Storage/ko/acl-guide/)를 참고하세요.
+- 컨테이너의 접근 정책을 확인합니다. 이 가이드는 로그인 없이 오브젝트를 읽을 수 있는 **PUBLIC** 컨테이너를 기준으로 합니다. PRIVATE 컨테이너는 스크립트가 요청할 때마다 인증 토큰을 함께 보내야 합니다. 접근 정책을 바꾸는 방법은 [접근 정책 설정 가이드](https://docs.nhncloud.com/ko/Storage/Object%20Storage/ko/acl-guide/#role-based-access-console)를 참고하세요.
 - 허용할 웹사이트의 주소를 확인합니다. 주소는 `https://app.example.com`이나 `http://localhost:8000`과 같은 형식으로 사용합니다. 스크립트를 실행할 웹사이트가 아직 없다면 「동작 확인하기」의 샘플 페이지를 로컬 웹 서버로 띄워 확인할 수 있습니다. 이 경우 허용할 웹사이트 주소로 `http://localhost:8000`을 등록합니다.
 
 ## CORS 허용 출처 등록하기
@@ -24,7 +24,7 @@ Object Storage는 데이터를 오브젝트 단위로 저장하는 스토리지 
 브라우저는 스크립트가 실행 중인 출처와 다른 주소로 보낸 요청의 응답을 기본적으로 읽지 못하게 막습니다. 컨테이너에 허용 출처를 등록해 두면 Object Storage가 응답에 허용 헤더를 실어 보내고, 브라우저가 응답을 통과시킵니다.
 
 > [!NOTE]
-> 컨테이너 앞에 CDN을 두었다면 컨테이너에 등록한 허용 출처만으로는 부족합니다. CDN은 원본 서버의 응답을 캐시에 담아 재사용하는데, 첫 요청에 `Origin` 헤더가 없으면 허용 헤더가 빠진 응답이 캐시에 남고 이후 요청은 `Origin` 값과 상관없이 그 응답을 받습니다. CDN 서비스의 **HTTP 응답 헤더** 설정에서 `Access-Control-Allow-Origin`을 직접 지정하세요. 자세한 내용은 [CDN 콘솔 사용 가이드](https://docs.nhncloud.com/ko/Contents%20Delivery/CDN/ko/console-guide/)를 참고하세요.
+> 컨테이너 앞에 CDN을 두었다면 컨테이너에 등록한 허용 출처만으로는 부족합니다. CDN은 원본 서버의 응답을 캐시에 담아 재사용하는데, 첫 요청에 `Origin` 헤더가 없으면 허용 헤더가 빠진 응답이 캐시에 남고 이후 요청은 `Origin` 값과 상관없이 그 응답을 받습니다. CDN 서비스의 **HTTP 응답 헤더** 설정에서 `Access-Control-Allow-Origin`을 직접 지정하세요. 자세한 내용은 [CDN 콘솔 사용 가이드](https://docs.nhncloud.com/ko/Contents%20Delivery/CDN/ko/console-guide/#http-response-header)를 참고하세요.
 
 1. 컨테이너 목록에서 설정할 컨테이너를 클릭해 하단 상세 정보를 열고 **기본 정보** 탭으로 이동하세요.
 
@@ -100,13 +100,13 @@ Object Storage는 데이터를 오브젝트 단위로 저장하는 스토리지 
     | --- | --- | --- |
     | `No 'Access-Control-Allow-Origin' header is present on the requested resource` | CORS | 스크립트가 실행되는 주소가 프로토콜과 포트까지 등록한 허용 출처와 정확히 일치하는지 확인합니다 |
     | `401 Unauthorized` | 접근 정책 | 컨테이너가 PRIVATE이라면 유효한 토큰을 함께 보냈는지 확인합니다 |
-    | `403 Forbidden` | 접근 정책 | 역할 기반 접근 정책을 사용한다면 수행하려는 작업에 맞는 권한(`Read`/`Write`)이 선택되어 있는지 확인합니다 |
+    | `403 Forbidden` | 접근 정책 | 역할 기반 접근 정책을 사용한다면 수행하려는 작업에 맞는 권한(`Read`/`Write`/`View`)이 선택되어 있는지 확인합니다 |
 
 ## 응용하기
 
 - **오브젝트 하나만 한시적으로 공개**: 컨테이너 전체를 공개하지 않고 서명된 URL로 특정 오브젝트만 유효 기간 동안 공유할 수 있습니다. 자세한 내용은 [서명된 URL 사용 가이드](https://docs.nhncloud.com/ko/Storage/Object%20Storage/ko/presigned-url-guide/)를 참고하세요.
 - **콘솔 대신 API로 설정**: 컨테이너를 여러 개 운영한다면 API로 동일한 CORS 설정을 한 번에 적용할 수 있습니다. 자세한 내용은 [API 가이드](https://docs.nhncloud.com/ko/Storage/Object%20Storage/ko/api-guide/#set-container-cors-policy)를 참고하세요.
-- **접근 위치를 IP로 제한**: 접근하는 위치가 고정되어 있다면 컨테이너에 IP ACL을 설정해 그 밖의 접근을 제한할 수 있습니다. 자세한 내용은 [접근 정책 설정 가이드](https://docs.nhncloud.com/ko/Storage/Object%20Storage/ko/acl-guide/)를 참고하세요.
+- **접근 위치를 IP로 제한**: 접근하는 위치가 고정되어 있다면 컨테이너에 IP ACL을 설정해 그 밖의 접근을 제한할 수 있습니다. 자세한 내용은 [접근 정책 설정 가이드](https://docs.nhncloud.com/ko/Storage/Object%20Storage/ko/acl-guide/#ip-based-access-policies)를 참고하세요.
 
 ## 리소스 정리하기
 
@@ -131,4 +131,3 @@ Object Storage는 데이터를 오브젝트 단위로 저장하는 스토리지 
 | 토큰 | API와 상호 작용을 위해 사용자를 인증하고 권한을 부여하는 데 사용되는 식별 정보 |
 | 출처 | 주소에서 프로토콜과 호스트, 포트만 떼어 낸 부분. 셋 중 하나라도 다르면 다른 출처가 됨 |
 | 교차 출처 리소스 공유(CORS) | 다른 출처에서 실행되는 스크립트가 응답을 읽을 수 있도록 서버가 허용하는 방식 |
-| 프리플라이트 | 브라우저가 다른 출처로 본 요청을 보내기 전에 허용 여부를 먼저 확인하는 `OPTIONS` 요청 |
