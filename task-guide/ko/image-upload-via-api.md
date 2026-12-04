@@ -192,7 +192,7 @@ Image API를 호출할 때마다 요청 헤더에 IaaS 토큰을 넣어야 합�
 
 ## 응용하기
 
-- **Windows 이미지 등록**: `os_type`을 `windows`, `min_disk`를 50 이상으로 지정합니다. 이 이미지로 인스턴스를 생성할 때는 RAM이 2GB 이상인 인스턴스 타입을 사용해야 하며, U2 타입은 사용할 수 없습니다. 자세한 내용은 [Instance API 가이드의 인스턴스 생성하기](https://docs.nhncloud.com/ko/Compute/Instance/ko/public-api/#create-instance)를 참고하세요.
+- **Windows 이미지 등록**: `os_type`을 `windows`로 지정하며, 블록 스토리지 크기와 인스턴스 타입에 제약이 있습니다. 자세한 내용은 [Instance API 가이드의 인스턴스 생성하기](https://docs.nhncloud.com/ko/Compute/Instance/ko/public-api/#create-instance)를 참고하세요.
 - **API로 이미지 속성 수정**: 이름, 최소 블록 스토리지, 사용자 스크립트 기능 등은 이미지 수정 API로도 바꿀 수 있습니다. 자세한 내용은 [Image API 가이드의 이미지 수정](https://docs.nhncloud.com/ko/Compute/Image/ko/public-api/#modify-image)을 참고하세요.
 - **공공기관용으로 이미지 이전**: 이미지 다운로드 API로 파일을 내려받아 NHN Cloud(공공기관용)에 이 가이드의 절차대로 등록합니다. 파일을 내려받는 방법은 [Image API 가이드의 이미지 다운로드](https://docs.nhncloud.com/ko/Compute/Image/ko/public-api/#download-image)를 참고하세요.
 
