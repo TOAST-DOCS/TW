@@ -63,7 +63,7 @@ Cloud Functions는 서버를 직접 준비하지 않고 함수 단위로 코드�
 
     ```python
     def main():
-        return "hello, world!"
+        return "hello, world!\n"
     ```
 
     > [!NOTE]
@@ -104,13 +104,13 @@ Cloud Functions는 서버를 직접 준비하지 않고 함수 단위로 코드�
 
 ## 응용하기
 
-- **일정 주기로 실행**: Timer 트리거를 추가하면 크론 표현식으로 지정한 주기마다 함수를 실행할 수 있습니다. 자세한 내용은 [트리거 가이드](https://docs.nhncloud.com/ko/Compute/Cloud%20Functions/ko/trigger-guide/)를 참고하세요.
+- **일정 주기로 실행**: Timer 트리거를 추가하면 크론 표현식으로 지정한 주기마다 함수를 실행할 수 있습니다. 자세한 내용은 [트리거 가이드](https://docs.nhncloud.com/ko/Compute/Cloud%20Functions/ko/trigger-guide/#timer-trigger)를 참고하세요.
 - **설정값을 코드와 분리**: 외부 서비스 인증 정보나 접속 정보를 코드에 넣지 않고 환경 변수로 등록할 수 있습니다. 자세한 내용은 [Cloud Functions 콘솔 사용 가이드](https://docs.nhncloud.com/ko/Compute/Cloud%20Functions/ko/console-guide/#function-environment-variables)를 참고하세요.
-- **로컬에서 작성한 코드 올리기**: 폴더 구조가 있는 코드는 **사용자 로컬 환경**을 선택해 ZIP 파일로 업로드합니다. 자세한 내용은 [Cloud Functions 콘솔 사용 가이드](https://docs.nhncloud.com/ko/Compute/Cloud%20Functions/ko/console-guide/#create-functions)를 참고하세요.
+- **로컬에서 작성한 코드 올리기**: 폴더 구조가 있는 코드는 **사용자 로컬 환경**을 선택해 ZIP 파일로 업로드합니다. 자세한 내용은 [Cloud Functions 콘솔 사용 가이드](https://docs.nhncloud.com/ko/Compute/Cloud%20Functions/ko/console-guide/#create-functions-code-writing)를 참고하세요.
 
 ## 리소스 정리하기
 
-실습으로 만든 함수는 사용을 마치면 삭제하세요. Pool Manager 유형은 호출이 없으면 리소스를 사용하지 않지만, 엔드포인트 URL은 삭제하기 전까지 계속 열려 있습니다.
+실습으로 만든 함수는 사용을 마치면 삭제하세요. Pool Manager 유형은 호출이 없으면 리소스를 사용하지 않지만, 엔드포인트 URL은 함수를 삭제하거나 HTTP 트리거를 비활성화하기 전까지 계속 열려 있습니다.
 
 1. 함수 목록에서 삭제할 함수를 선택한 다음 **함수 삭제**를 클릭하세요.
 
