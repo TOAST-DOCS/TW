@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 569" width="600" height="569" font-family="'Pretendard', sans-serif" role="img">
+  <title>Email 발송 실패 진단 흐름</title>
+  <desc>발송 상태를 확인한 뒤 발신 주소·이름 형식, 발신 도메인과 SPF·DKIM·DMARC 인증, 일부 수신자만 수신 서버 거부(DSN)로 실패하는지를 순서대로 확인하고, 해당하는 원인의 해결 방법으로 이동합니다. 모두 해당하지 않으면 고객지원에 문의합니다.</desc>
+  <defs>
+    <marker id="arrow-default" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#8B8B8B"/>
+    </marker>
+  </defs>
+  <rect width="600" height="569" fill="#F7F7F7"/>
+  <g transform="translate(-25, 0)">
+    <rect x="80" y="36" width="220" height="44" rx="6" fill="#646464"/>
+    <text x="190" y="50" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#FFFFFF">Email 발송 실패·미수신</text>
+    <text x="190" y="66" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#FFFFFF">(메일 발송 상태 확인)</text>
+    <line x1="190" y1="80" x2="190" y2="106" stroke="#8B8B8B" stroke-width="1.5" marker-end="url(#arrow-default)"/>
+    <!-- 판단 1 -->
+    <polygon points="190,106 300,144 190,182 80,144" fill="#FFFFFF" stroke="#125DE6" stroke-width="1.5"/>
+    <text x="190" y="136" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2D2D2D">발신 주소·이름</text>
+    <text x="190" y="152" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2D2D2D">형식 정상?</text>
+    <line x1="300" y1="144" x2="360" y2="144" stroke="#8B8B8B" stroke-width="1.5" marker-end="url(#arrow-default)"/>
+    <text x="330" y="134" text-anchor="middle" font-size="12" font-weight="bold" fill="#444444">아니오</text>
+    <rect x="360" y="122" width="210" height="44" rx="6" fill="#125DE6"/>
+    <text x="465" y="136" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#FFFFFF">원인 1</text>
+    <text x="465" y="152" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#FFFFFF">요청 값 형식 수정</text>
+    <line x1="190" y1="182" x2="190" y2="221" stroke="#8B8B8B" stroke-width="1.5" marker-end="url(#arrow-default)"/>
+    <text x="202" y="205" font-size="12" font-weight="bold" fill="#444444">예</text>
+    <!-- 판단 2 -->
+    <polygon points="190,221 300,259 190,297 80,259" fill="#FFFFFF" stroke="#125DE6" stroke-width="1.5"/>
+    <text x="190" y="251" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2D2D2D">도메인·SPF·DKIM·</text>
+    <text x="190" y="267" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2D2D2D">DMARC 인증 완료?</text>
+    <line x1="300" y1="259" x2="360" y2="259" stroke="#8B8B8B" stroke-width="1.5" marker-end="url(#arrow-default)"/>
+    <text x="330" y="249" text-anchor="middle" font-size="12" font-weight="bold" fill="#444444">아니오</text>
+    <rect x="360" y="237" width="210" height="44" rx="6" fill="#125DE6"/>
+    <text x="465" y="251" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#FFFFFF">원인 2</text>
+    <text x="465" y="267" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#FFFFFF">도메인 인증·DNS 레코드 등록</text>
+    <line x1="190" y1="297" x2="190" y2="336" stroke="#8B8B8B" stroke-width="1.5" marker-end="url(#arrow-default)"/>
+    <text x="202" y="320" font-size="12" font-weight="bold" fill="#444444">예</text>
+    <!-- 판단 3 -->
+    <polygon points="190,336 300,374 190,412 80,374" fill="#FFFFFF" stroke="#125DE6" stroke-width="1.5"/>
+    <text x="190" y="366" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2D2D2D">일부 수신자만</text>
+    <text x="190" y="382" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2D2D2D">실패(DSN 거부)?</text>
+    <line x1="300" y1="374" x2="360" y2="374" stroke="#8B8B8B" stroke-width="1.5" marker-end="url(#arrow-default)"/>
+    <text x="330" y="364" text-anchor="middle" font-size="12" font-weight="bold" fill="#444444">예</text>
+    <rect x="360" y="352" width="210" height="44" rx="6" fill="#125DE6"/>
+    <text x="465" y="366" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#FFFFFF">원인 3</text>
+    <text x="465" y="382" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#FFFFFF">수신 주소·수신 서버 응답 확인</text>
+    <line x1="190" y1="412" x2="190" y2="451" stroke="#8B8B8B" stroke-width="1.5" marker-end="url(#arrow-default)"/>
+    <text x="202" y="435" font-size="12" font-weight="bold" fill="#444444">아니오</text>
+    <rect x="80" y="451" width="220" height="40" rx="6" fill="#646464"/>
+    <text x="190" y="471" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#FFFFFF">고객지원 문의</text>
+    <line x1="80" y1="511" x2="570" y2="511" stroke="#DCDCDC" stroke-width="1"/>
+    <rect x="80" y="525" width="14" height="14" rx="3" fill="#646464"/>
+    <text x="100" y="532" dominant-baseline="central" font-size="11" fill="#2D2D2D">증상·안내/이관</text>
+    <polygon points="200,525 215,532 200,539 185,532" fill="#FFFFFF" stroke="#125DE6" stroke-width="1"/>
+    <text x="221" y="532" dominant-baseline="central" font-size="11" fill="#2D2D2D">판단</text>
+    <rect x="270" y="525" width="14" height="14" rx="3" fill="#125DE6"/>
+    <text x="290" y="532" dominant-baseline="central" font-size="11" fill="#2D2D2D">해결</text>
+    <line x1="340" y1="532" x2="365" y2="532" stroke="#8B8B8B" stroke-width="1.5" marker-end="url(#arrow-default)"/>
+    <text x="372" y="532" dominant-baseline="central" font-size="11" fill="#2D2D2D">예/아니오 분기</text>
+  </g>
+</svg>
