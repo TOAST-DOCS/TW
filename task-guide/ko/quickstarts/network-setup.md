@@ -49,7 +49,7 @@ NHN Cloud를 시작하려면 다음 사항을 준비해야 합니다.
 
 1. NHN Cloud 콘솔에 접속한 후 상단의 조직 선택기에서 `MyORG`, 프로젝트 선택기에서 `MyPRJ`, 리전 아이콘에서 `KR2` 한국(평촌) 리전을 선택하세요.
 2. 왼쪽 메뉴에서 **프로젝트 서비스**를 클릭하세요.
-3. **프로젝트 서비스** 화면에서 **Compute > Instance**를 클릭하세요.
+3. **NHN Cloud 서비스** 탭에서 **Compute > Instance**를 클릭하세요.
 4. **서비스 이용하기** 창에서 **확인**을 클릭하세요.
 
 > [!NOTE]
@@ -255,7 +255,7 @@ NHN Cloud를 시작하려면 다음 사항을 준비해야 합니다.
 - [System Image](https://en.wikipedia.org/wiki/System_image)
 - [VPC](https://docs.nhncloud.com/ko/Network/VPC/ko/overview/)
 - [Subnet](https://docs.nhncloud.com/ko/Network/VPC/ko/console-guide/#subnet)
-- [Floating IP](https://www.nhncloud.com/kr/service/network/floating-ip)
+- [Floating IP](https://docs.nhncloud.com/ko/Network/Floating%20IP/ko/overview/)
 - [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing)
 - [공개 키 암호 기법](https://en.wikipedia.org/wiki/Public-key_cryptography)
 - [SSH](https://en.wikipedia.org/wiki/Secure_Shell)
@@ -265,11 +265,3 @@ NHN Cloud를 시작하려면 다음 사항을 준비해야 합니다.
 - [웹 서버](https://en.wikipedia.org/wiki/Web_server)
 - [Linux](https://en.wikipedia.org/wiki/Linux)
 - [Network Interface](https://docs.nhncloud.com/ko/Network/Network%20Interface/ko/overview/)
-
-## 이전 단계
-
-- [3. IAM 계정과 거버넌스 설정](iam-accounts.md)
-
-## 다음 단계
-
-- [5. 보안 설정](configure-security.md)
