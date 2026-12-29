@@ -6,7 +6,7 @@ tags:
   - instance-template
 ---
 
-# Auto Scale로 부하에 따라 인스턴스 수 자동 조정하기
+# Auto Scale로 인스턴스 수 자동 조정하기
 
 ## 시작하기 전에
 
