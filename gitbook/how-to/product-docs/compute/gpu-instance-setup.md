@@ -64,7 +64,7 @@ GPU 인스턴스는 생성한 뒤에 인스턴스 타입을 변경할 수 없습
     ssh -i {key_file}.pem ubuntu@{floating_ip}
     ```
 
-    접속에 실패한다면 [인스턴스에 SSH로 접속되지 않습니다](instance-ssh-connection-failed.md) 가이드를 참고하세요.
+    접속에 실패한다면 [인스턴스에 SSH로 접속되지 않습니다](https://practice.nhncloud.com/troubleshooting/compute/instance-ssh-connection-failed) 가이드를 참고하세요.
 
 3. `nvidia-smi`로 드라이버가 GPU를 인식하는지 확인합니다. 이 명령은 드라이버가 정상 동작할 때만 결과를 출력하므로, GPU 상태를 확인하는 가장 빠른 방법입니다.
 
