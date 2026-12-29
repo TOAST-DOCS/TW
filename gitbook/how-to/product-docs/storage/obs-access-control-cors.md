@@ -5,7 +5,7 @@ tags:
 
 # Object Storage 컨테이너에 CORS 설정하기
 
-## 시작하기 전에
+## 시작하기 전에 {#before-you-begin}
 
 Object Storage는 데이터를 오브젝트 단위로 저장하는 스토리지 서비스입니다. 컨테이너에 올린 오브젝트는 URL로 접근할 수 있으므로, 웹 페이지의 스크립트가 브라우저에서 오브젝트를 직접 읽고 쓸 수 있습니다.
 
@@ -17,14 +17,14 @@ Object Storage는 데이터를 오브젝트 단위로 저장하는 스토리지 
 
 <img src="../.gitbook/assets/obs-access-control-cors-flow.svg" alt="" width="100%">
 
-## 사전 준비하기
+## 사전 준비하기 {#prerequisites}
 
 - NHN Cloud 콘솔에서 Object Storage 서비스가 활성화되어 있어야 합니다.
 - 설정할 컨테이너와 요청해 볼 오브젝트를 준비합니다. 컨테이너가 없다면 **Storage > Object Storage**에서 **+ 컨테이너 생성**을 클릭해 만들고, 컨테이너 **이름**을 클릭해 들어간 뒤 **객체 업로드**로 이미지나 텍스트 파일 하나를 올립니다. 자세한 내용은 Object Storage 콘솔 사용 가이드의 [컨테이너 생성](https://docs.nhncloud.com/ko/Storage/Object%20Storage/ko/console-guide/#create-container)과 [오브젝트 업로드](https://docs.nhncloud.com/ko/Storage/Object%20Storage/ko/console-guide/#upload-object)를 참고하세요.
 - 컨테이너의 접근 정책을 확인합니다. 이 가이드는 로그인 없이 오브젝트를 읽을 수 있는 **PUBLIC** 컨테이너를 기준으로 합니다. PRIVATE 컨테이너는 스크립트가 요청할 때마다 인증 토큰을 함께 보내야 합니다. 접근 정책을 바꾸는 방법은 [접근 정책 설정 가이드](https://docs.nhncloud.com/ko/Storage/Object%20Storage/ko/acl-guide/#role-based-access-console)를 참고하세요.
 - 허용할 웹사이트의 주소를 확인합니다. 주소는 `https://app.example.com`이나 `http://localhost:8000`과 같은 형식으로 사용합니다. 스크립트를 실행할 웹사이트가 아직 없다면 「동작 확인하기」의 샘플 페이지를 로컬 웹 서버로 띄워 확인할 수 있습니다. 이 경우 허용할 웹사이트 주소로 `http://localhost:8000`을 등록합니다.
 
-## CORS 허용 출처 등록하기
+## CORS 허용 출처 등록하기 {#register-cors-allowed-origins}
 
 브라우저는 스크립트가 실행 중인 출처와 다른 주소로 보낸 요청의 응답을 기본적으로 읽지 못하게 막습니다. 컨테이너에 허용 출처를 등록해 두면 Object Storage가 응답에 허용 헤더를 실어 보내고, 브라우저가 응답을 통과시킵니다.
 
@@ -60,7 +60,7 @@ Object Storage는 데이터를 오브젝트 단위로 저장하는 스토리지 
 
 4. **확인**을 클릭하세요.
 
-## 동작 확인하기
+## 동작 확인하기 {#verify-operation}
 
 설정은 저장하는 즉시 반영되지만 화면에 결과가 보이지 않으므로, 허용 출처로 등록한 주소에서 실제로 오브젝트를 요청해 확인합니다.
 
@@ -114,7 +114,7 @@ PRIVATE 컨테이너라면 `fetch`의 `X-Auth-Token` 헤더에 발급받은 토�
     | `401 Unauthorized` | 접근 정책 | 컨테이너가 PRIVATE이라면 유효한 토큰을 함께 보냈는지 확인합니다 |
     | `403 Forbidden` | 접근 정책 | 역할 기반 접근 정책을 사용한다면 수행하려는 작업에 맞는 권한(`Read`/`Write`/`View`)이 선택되어 있는지 확인합니다 |
 
-## 응용하기
+## 응용하기 {#advanced-usage}
 
 <table data-view="cards">
   <thead>
@@ -147,7 +147,7 @@ PRIVATE 컨테이너라면 `fetch`의 `X-Auth-Token` 헤더에 발급받은 토�
   </tbody>
 </table>
 
-## 리소스 정리하기
+## 리소스 정리하기 {#clean-up-resources}
 
 확인을 마쳤다면 열어 둔 설정을 되돌리세요. 접근 정책과 허용 출처는 직접 지우기 전까지 계속 유효합니다.
 
@@ -161,7 +161,7 @@ PRIVATE 컨테이너라면 `fetch`의 `X-Auth-Token` 헤더에 발급받은 토�
 삭제한 오브젝트는 복구할 수 없습니다.
 {% endhint %}
 
-## 용어 알아보기
+## 용어 알아보기 {#glossary}
 
 <table data-full-width="false"><thead><tr><th width="168">용어</th><th width="600">설명</th></tr></thead><tbody><tr><td>오브젝트 스토리지</td><td>데이터를 오브젝트 단위로 관리하는 데이터 스토리지로, 많은 양의 데이터를 저장할 수 있음</td></tr><tr><td>컨테이너</td><td>오브젝트 스토리지에서 최상위 폴더를 의미. 기본적으로 접근 권한 설정의 단위가 됨</td></tr><tr><td>오브젝트</td><td>오브젝트 스토리지의 기본적인 관리 단위</td></tr><tr><td>토큰</td><td>API와 상호 작용을 위해 사용자를 인증하고 권한을 부여하는 데 사용되는 식별 정보</td></tr><tr><td>출처</td><td>주소에서 프로토콜과 호스트, 포트만 떼어 낸 부분. 셋 중 하나라도 다르면 다른 출처가 됨</td></tr><tr><td>교차 출처 리소스 공유(CORS)</td><td>다른 출처에서 실행되는 스크립트가 응답을 읽을 수 있도록 서버가 허용하는 방식</td></tr></tbody></table>
 

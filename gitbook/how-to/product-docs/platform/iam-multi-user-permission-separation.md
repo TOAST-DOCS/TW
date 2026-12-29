@@ -5,7 +5,7 @@ tags:
 
 # IAM으로 멀티 사용자 권한 분리 구성하기
 
-## 시작하기 전에
+## 시작하기 전에 {#before-you-begin}
 
 IAM(Identity and Access Management)은 NHN Cloud 조직과 프로젝트에서 누가 어떤 리소스에 접근할 수 있는지 제어하는 기능입니다. 하나의 프로젝트를 여러 명이 함께 사용할 때 IAM으로 구성원별 역할을 나누면, 각자 업무에 필요한 최소한의 권한만 부여할 수 있습니다. 계정 하나가 유출되거나 실수로 잘못 조작하더라도 영향 범위를 해당 역할의 권한으로 제한할 수 있어, 프로젝트 전체의 보안을 높일 수 있습니다.
 
@@ -13,7 +13,7 @@ IAM(Identity and Access Management)은 NHN Cloud 조직과 프로젝트에서 �
 
 <img src="../.gitbook/assets/iam-role-group-hierarchy.svg" alt="" width="100%">
 
-## 사전 준비하기
+## 사전 준비하기 {#prerequisites}
 
 - 이 가이드에서 다루는 작업(역할 그룹 생성, 멤버 연결)은 프로젝트 안에서 해당 권한을 가진 계정만 수행할 수 있습니다. 구체적으로는 역할 그룹 생성에 `Project.RoleGroup.Create`(조직 전체에서 공유할 역할 그룹은 `Organization.Project.RoleGroup.Create`), 멤버 추가에 `Project.Member.Create` 권한이 필요합니다. 이 권한이 없는 계정으로는 멤버 및 역할 관리 화면에 접근하거나 조작할 수 없으므로, 작업할 계정에 해당 권한이 있는지 먼저 확인하세요.
 - 분리하려는 역할별 업무 범위가 미리 정의되어 있어야 합니다. 예를 들어 인프라를 운영하는 직무, 애플리케이션을 개발하는 직무, 현황을 조회만 하는 직무처럼 실제 업무 단위로 역할을 나눕니다.
@@ -21,7 +21,7 @@ IAM(Identity and Access Management)은 NHN Cloud 조직과 프로젝트에서 �
 - 프로젝트를 **IAM 계정**으로 생성한 경우, 그 프로젝트에는 NHN Cloud 계정을 직접 추가할 수 없고 IAM 계정만 추가할 수 있습니다. NHN Cloud 계정을 멤버로 추가해야 한다면 고객센터를 통한 별도 처리가 필요하므로, 역할 그룹을 설계하기 전에 이 프로젝트가 IAM 계정으로 생성되었는지 먼저 확인하세요.
 - 프로젝트를 생성한 사용자는 생성과 동시에 그 프로젝트의 `ADMIN` 권한을 자동으로 부여받으며, 이 권한은 역할 그룹처럼 연결을 해제할 수 없습니다. 제한된 권한이 의도대로 동작하는지 확인하려면 생성자 본인 계정이 아닌 별도 멤버 계정으로 테스트하세요.
 
-## 역할별 권한 분리 구성하기
+## 역할별 권한 분리 구성하기 {#configure-role-based-permissions}
 
 역할 그룹(role group)은 관리자가 멤버 또는 멤버 그룹에 지정하는 권한의 모음입니다. 역할 그룹을 구성할 때는 서비스나 프로젝트 관리 기능 단위로 미리 정의된 권한 묶음인 역할(role)을 선택하거나, 개별 권한을 직접 조합합니다. 역할 그룹을 세분화할수록 각 멤버는 업무에 필요한 권한만 갖게 되어, 계정 하나가 노출되거나 실수로 잘못 조작하더라도 영향 범위가 그 역할 그룹의 권한으로 제한됩니다. 이런 방식을 RBAC(role-based access control, 역할 기반 접근 제어)라고 합니다. 조직의 업무 기능에 따라 역할 그룹을 만들고, 역할 수행에 필요한 최소한의 자원에만 접근하도록 제한합니다.
 
@@ -42,7 +42,7 @@ IAM(Identity and Access Management)은 NHN Cloud 조직과 프로젝트에서 �
 {% stepper %}
 
 {% step %}
-### 역할 그룹 만들기
+### 역할 그룹 만들기 {#create-role-groups}
 
 1. NHN Cloud 콘솔의 왼쪽 메뉴에서 **프로젝트 관리 > 멤버 및 역할 관리**를 클릭한 뒤 **역할 그룹** 탭을 클릭합니다.
 
@@ -65,7 +65,7 @@ IAM(Identity and Access Management)은 NHN Cloud 조직과 프로젝트에서 �
 {% endstep %}
 
 {% step %}
-### 역할 그룹에 멤버 연결하기
+### 역할 그룹에 멤버 연결하기 {#assign-members-to-role-groups}
 
 1. 역할 그룹 목록에서 방금 만든 역할 그룹을 클릭합니다.
 
@@ -83,7 +83,7 @@ IAM 콘솔의 접속 URL은 `https://{조직 도메인}.console.nhncloud.com` �
 
 {% endstepper %}
 
-## 동작 확인하기
+## 동작 확인하기 {#verify-operation}
 
 역할 그룹별 권한이 의도한 대로 적용되었는지 확인합니다.
 
@@ -94,7 +94,7 @@ IAM 콘솔의 접속 URL은 `https://{조직 도메인}.console.nhncloud.com` �
 
 의도한 범위보다 권한이 넓거나 좁게 적용되어 있다면, 역할 그룹의 권한 매핑을 다시 검토합니다.
 
-## 응용하기
+## 응용하기 {#advanced-usage}
 
 <table data-view="cards">
   <thead>
@@ -127,7 +127,7 @@ IAM 콘솔의 접속 URL은 `https://{조직 도메인}.console.nhncloud.com` �
   </tbody>
 </table>
 
-## 리소스 정리하기
+## 리소스 정리하기 {#clean-up-resources}
 
 실습 목적으로 따라한 경우, 테스트용으로 만든 역할 그룹과 멤버를 정리합니다. 실제 운영에 사용할 역할 그룹은 삭제하지 않도록 주의하세요.
 
@@ -137,7 +137,7 @@ IAM 콘솔의 접속 URL은 `https://{조직 도메인}.console.nhncloud.com` �
 
 2. **멤버 및 역할 관리** > **역할 그룹** 탭의 역할 그룹 목록에서 테스트용으로 만든 역할 그룹을 선택하고 **역할 그룹 삭제**를 클릭합니다.
 
-## 용어 알아보기
+## 용어 알아보기 {#glossary}
 
 <table data-full-width="false"><thead><tr><th width="168">용어</th><th width="600">설명</th></tr></thead><tbody><tr><td>IAM(Identity and Access Management)</td><td>조직과 프로젝트에 소속된 멤버의 계정과 서비스 접근 권한을 관리하는 기능</td></tr><tr><td>조직</td><td>NHN Cloud 서비스를 효율적으로 사용하고 관리하기 위해 생성하는 그룹</td></tr><tr><td>프로젝트</td><td>조직 내에서 일정 단위로 서비스 이용을 관리하기 위해 생성하는 그룹</td></tr><tr><td>멤버</td><td>조직 또는 프로젝트에 소속된 구성원</td></tr><tr><td>권한</td><td>사용자 또는 사용자 그룹이 클라우드 서비스에서 행할 수 있는 기능의 범위</td></tr><tr><td>역할 그룹</td><td>역할, 권한, 조건을 조합하여 멤버 또는 멤버 그룹에 지정하는 권한의 모음</td></tr><tr><td>IAM 계정</td><td>조직 내에서만 유효한 계정으로, 소속된 조직이 삭제되면 삭제됨</td></tr><tr><td>NHN Cloud 계정</td><td>NHN Cloud 이용 약관에 동의한 회원으로, 소속된 조직이 삭제되어도 유지됨</td></tr><tr><td>역할</td><td>서비스 또는 프로젝트 관리 기능 단위로 미리 정의되어 제공되는 권한 묶음</td></tr><tr><td>RBAC(역할 기반 접근 제어)</td><td>역할에 따라 자원 접근 권한을 결정하는 접근 제어 방식</td></tr><tr><td>조건</td><td>역할·권한 항목에 추가로 걸 수 있는 접근 제어 조건. 요일, 시간, IP 주소 등의 유형을 지원함</td></tr></tbody></table>
 

@@ -5,7 +5,7 @@ tags:
 
 # Gamebase에 Google IdP를 연동해 소셜 로그인 구현하기
 
-## 시작하기 전에
+## 시작하기 전에 {#before-you-begin}
 
 Gamebase는 게임 개발에 필요한 로그인, 결제, 푸시 등 공통 기능을 제공하는 NHN Cloud의 게임 플랫폼입니다. Gamebase로 소셜 계정 로그인을 구현하려면 Google 같은 외부 IdP(identity provider, 사용자 식별 정보를 관리하고 인증 서비스를 제공하는 시스템)와 연동해야 합니다. Google IdP 연동은 Google Cloud Console, Gamebase 콘솔, 클라이언트 SDK 세 곳에 설정이 나뉘어 있어 어떤 순서로 무엇을 해야 할지 헷갈리기 쉽습니다.
 
@@ -13,7 +13,7 @@ Gamebase는 게임 개발에 필요한 로그인, 결제, 푸시 등 공통 기�
 
 <img src="../.gitbook/assets/gamebase-idp-google-connect-flow.svg" alt="" width="100%">
 
-## 사전 준비하기
+## 사전 준비하기 {#prerequisites}
 
 이 가이드를 따라 하려면 NHN Cloud 계정과 별개로 Google 계정이 필요합니다.
 
@@ -29,7 +29,7 @@ Gamebase는 게임 개발에 필요한 로그인, 결제, 푸시 등 공통 기�
 앱을 Google Play에 배포할 계획이라면 **Google Play 개발자 계정**(최초 1회 등록비 발생)도 필요합니다. 로컬 APK로 개발 단계 테스트만 한다면 이 계정 없이 디버그 키스토어만으로 이 가이드의 전 과정을 따라 할 수 있습니다.
 {% endhint %}
 
-## Google OAuth 클라이언트 발급하기
+## Google OAuth 클라이언트 발급하기 {#issue-google-oauth-client}
 
 Gamebase는 Google 로그인을 처리할 때 Google이 발급한 클라이언트 자격 증명을 사용합니다. Android에서는 내부적으로 OAuth 2.0(사용자 비밀번호를 넘기지 않고 제3자 앱에 접근 권한을 위임하는 인가 프레임워크) 기반의 OIDC(OpenID Connect) 방식으로 ID 토큰을 전달받습니다. 클라이언트를 발급하고 콘솔에 등록하는 절차는 이 내부 동작과 관계없이 같습니다.
 
@@ -40,7 +40,7 @@ Android 단말의 Google Play services 버전이 낮으면 구버전 Google Sign
 {% stepper %}
 
 {% step %}
-### 동의 화면(브랜딩) 구성하기
+### 동의 화면(브랜딩) 구성하기 {#configure-consent-screen}
 
 OAuth 클라이언트 ID를 발급하려면 먼저 Google 인증 플랫폼에서 동의 화면을 구성해야 합니다. 동의 화면은 사용자가 Google 로그인 시 어떤 앱이 권한을 요청하는지 확인하는 화면입니다. 이미 구성했다면 다음 단계로 넘어가세요.
 
@@ -66,7 +66,7 @@ OAuth 클라이언트 ID를 발급하려면 먼저 Google 인증 플랫폼에서
 {% endstep %}
 
 {% step %}
-### Android 클라이언트 발급하기
+### Android 클라이언트 발급하기 {#issue-android-client}
 
 게임 클라이언트가 Google 로그인을 요청할 때 사용할 Android 클라이언트 ID를 발급합니다. Google은 패키지 이름과 서명 지문으로 로그인을 요청한 앱이 정상 앱인지 확인합니다.
 
@@ -108,7 +108,7 @@ Google Play에 앱을 등록했다면 Play 앱 서명이 적용된 SHA-1 지문�
 {% endstep %}
 
 {% step %}
-### 웹 애플리케이션 클라이언트 발급하기
+### 웹 애플리케이션 클라이언트 발급하기 {#issue-web-app-client}
 
 Gamebase 서버가 Google 토큰의 유효성을 검증할 때 사용할 웹 애플리케이션 클라이언트를 발급합니다. Gamebase 콘솔에 등록하는 클라이언트 ID와 보안 비밀번호는 이 클라이언트에서 발급한 값입니다.
 
@@ -133,7 +133,7 @@ Gamebase 콘솔에 등록하는 Client ID와 Secret Key는 반드시 **웹 애�
 
 {% endstepper %}
 
-## Gamebase 콘솔에 인증 정보 등록하기
+## Gamebase 콘솔에 인증 정보 등록하기 {#register-auth-info-in-gamebase}
 
 발급한 클라이언트 정보를 Gamebase 콘솔에 등록합니다. 이 단계를 마쳐야 Gamebase가 Google 로그인 요청을 처리할 수 있습니다.
 
@@ -159,12 +159,12 @@ Gamebase 콘솔에 등록하는 Client ID와 Secret Key는 반드시 **웹 애�
 
 각 필드의 상세 명세는 [Gamebase 콘솔 가이드 > 앱 > 인증 정보](https://docs.nhncloud.com/ko/Game/Gamebase/ko/oper-app/#authentication-information)를 참고하세요.
 
-## Unity SDK에서 Google 로그인 구현하기
+## Unity SDK에서 Google 로그인 구현하기 {#implement-google-login-in-unity}
 
 {% stepper %}
 
 {% step %}
-### SDK 초기화하기
+### SDK 초기화하기 {#initialize-sdk}
 
 Gamebase SDK는 초기화를 마친 뒤에만 로그인 API를 호출할 수 있으므로, 앱 시작 시 한 번 초기화하세요.
 
@@ -203,7 +203,7 @@ Gamebase.Initialize(configuration, (launchingInfo, error) =>
 {% endstep %}
 
 {% step %}
-### Google 로그인 호출하기
+### Google 로그인 호출하기 {#call-google-login}
 
 초기화 성공을 확인한 뒤 Google 로그인을 호출하세요.
 
@@ -242,7 +242,7 @@ Standalone이나 WebGL 플랫폼에서는 `GamebaseAuthProviderCredential.REDIRE
 
 {% endstepper %}
 
-## 게스트 계정을 Google 계정에 매핑하기
+## 게스트 계정을 Google 계정에 매핑하기 {#map-guest-to-google-account}
 
 많은 게임이 처음 실행할 때 게스트로 플레이하게 하고, 나중에 Google 계정에 연결해 게임 데이터를 이어받게 합니다. Gamebase에서는 이를 매핑(mapping, 하나의 Gamebase 계정에 여러 IdP 계정을 연결하는 기능)이라고 합니다. 매핑을 마치면 Google 계정으로 로그인해도 기존 게스트 `userId`와 게임 데이터가 그대로 유지됩니다.
 
@@ -312,7 +312,7 @@ Standalone이나 WebGL 플랫폼에서는 `GamebaseAuthProviderCredential.REDIRE
 
 매핑 관련 전체 API와 오류 코드는 [Unity SDK 사용 가이드 > 인증](https://docs.nhncloud.com/ko/Game/Gamebase/ko/unity-authentication/)의 매핑 항목을 참고하세요.
 
-## 동작 확인하기
+## 동작 확인하기 {#verify-operation}
 
 실제 기기에서 로그인해 Gamebase에 Google 계정이 연결됐는지 확인합니다.
 
@@ -328,7 +328,7 @@ Standalone이나 WebGL 플랫폼에서는 `GamebaseAuthProviderCredential.REDIRE
 
     Google이 표시되면 연동이 완료된 것입니다. 매핑을 테스트했다면 상세 화면 하단의 **아이디 매핑 이력** 탭에서 매핑 처리 결과도 확인할 수 있습니다. **멤버** 메뉴의 상세 설명은 [Gamebase 콘솔 가이드 > 회원](https://docs.nhncloud.com/ko/Game/Gamebase/ko/oper-member/)을 참고하세요.
 
-## 응용하기
+## 응용하기 {#advanced-usage}
 
 <table data-view="cards">
   <thead>
@@ -355,7 +355,7 @@ Standalone이나 WebGL 플랫폼에서는 `GamebaseAuthProviderCredential.REDIRE
   </tbody>
 </table>
 
-## 용어 알아보기
+## 용어 알아보기 {#glossary}
 
 <table data-full-width="false"><thead><tr><th width="168">용어</th><th width="600">설명</th></tr></thead><tbody><tr><td>IdP</td><td>사용자 식별 정보를 생성, 유지 및 관리하고 인증 서비스를 제공하는 시스템</td></tr><tr><td>OAuth 2.0</td><td>사용자 비밀번호를 공유하지 않고 제3자 애플리케이션에 리소스 접근 권한을 위임하는 인가 프레임워크</td></tr><tr><td>OIDC</td><td>OAuth 2.0 프레임워크를 기반으로 한 상호 운용 가능한 인증 프로토콜</td></tr><tr><td>SHA-1 인증서 지문</td><td>앱 서명 키스토어 인증서를 SHA-1 해시로 나타낸 값으로, Google이 로그인을 요청한 Android 앱을 식별하는 데 사용</td></tr><tr><td>매핑</td><td>하나의 Gamebase 계정에 여러 IdP 계정을 연결하는 기능</td></tr></tbody></table>
 

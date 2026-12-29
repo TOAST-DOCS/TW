@@ -5,7 +5,7 @@ tags:
 
 # User Access Key 토큰으로 Secure Key Manager API 호출하기
 
-## 시작하기 전에
+## 시작하기 전에 {#before-you-begin}
 
 NHN Cloud는 서비스와 리소스를 외부 시스템이나 사용자 애플리케이션에서 제어하고 연동할 수 있도록 Public API를 제공합니다. Public API를 호출하려면 요청자가 정당한 사용자임을 증명하는 인증 절차를 거쳐야 합니다. NHN Cloud는 API 인증 방법으로 용도에 따라 User Access Key 토큰, IaaS 토큰, User Access Key, Appkey, 프로젝트 통합 Appkey, S3 API 자격 증명을 지원합니다.
 
@@ -15,7 +15,7 @@ NHN Cloud는 서비스와 리소스를 외부 시스템이나 사용자 애플�
 
 <img src="../.gitbook/assets/skm-api-call-with-user-access-key-token-flow.svg" alt="" width="100%">
 
-## 사전 준비하기
+## 사전 준비하기 {#prerequisites}
 
 - Secure Key Manager 서비스가 활성화되어 있어야 합니다. 서비스 활성화 방법은 [프로젝트 서비스 활성화 가이드](https://docs.nhncloud.com/ko/nhncloud/ko/console-guide/#guide-to-enabling-project-services)를 참고하세요.
 - API 호출을 위해 `curl`이 설치된 터미널 환경이 필요합니다.
@@ -23,7 +23,7 @@ NHN Cloud는 서비스와 리소스를 외부 시스템이나 사용자 애플�
 {% stepper %}
 
 {% step %}
-### 키 저장소 생성하기
+### 키 저장소 생성하기 {#create-key-store}
 
 키 저장소는 암호화 키와 접근 제어 정보를 묶어서 관리하는 단위입니다. 기밀 데이터를 등록하려면 먼저 키 저장소를 만들어야 합니다.
 
@@ -42,7 +42,7 @@ NHN Cloud는 서비스와 리소스를 외부 시스템이나 사용자 애플�
 {% endstep %}
 
 {% step %}
-### 접근 제어 설정하기
+### 접근 제어 설정하기 {#configure-access-control}
 
 Secure Key Manager는 등록된 IP 주소에서만 API 호출을 허용합니다. API를 호출할 환경의 공인 IPv4 주소를 등록해야 이후 단계에서 API 호출이 정상적으로 동작합니다.
 
@@ -57,7 +57,7 @@ Secure Key Manager는 등록된 IP 주소에서만 API 호출을 허용합니다
 {% endstep %}
 
 {% step %}
-### 기밀 데이터 등록하기
+### 기밀 데이터 등록하기 {#register-confidential-data}
 
 API로 조회할 기밀 데이터를 키 저장소에 등록합니다.
 
@@ -75,12 +75,12 @@ API로 조회할 기밀 데이터를 키 저장소에 등록합니다.
 
 {% endstepper %}
 
-## 토큰 발급 및 API 호출하기
+## 토큰 발급 및 API 호출하기 {#issue-token-and-call-api}
 
 {% stepper %}
 
 {% step %}
-### Appkey 확인하기
+### Appkey 확인하기 {#check-appkey}
 
 Secure Key Manager API를 호출하려면 서비스 Appkey가 필요합니다. Appkey는 API 요청 URL에 포함되어 프로젝트와 서비스를 식별합니다.
 
@@ -93,7 +93,7 @@ Secure Key Manager API를 호출하려면 서비스 Appkey가 필요합니다. A
 {% endstep %}
 
 {% step %}
-### User Access Key 발급하기
+### User Access Key 발급하기 {#issue-user-access-key}
 
 User Access Key는 토큰 발급에 필요한 인증 키입니다. Secret Access Key와 함께 사용합니다.
 
@@ -112,7 +112,7 @@ User Access Key 또는 Secret Access Key가 유출되었거나 유출이 의심�
 {% endstep %}
 
 {% step %}
-### User Access Key 토큰 발급하기
+### User Access Key 토큰 발급하기 {#issue-user-access-key-token}
 
 앞서 발급받은 User Access Key와 Secret Access Key로 Bearer 토큰을 발급합니다. 인증 서버에 `POST` 요청을 보내면 API 호출에 사용할 토큰이 반환됩니다.
 
@@ -144,7 +144,7 @@ Opaque 토큰의 유효 시간은 기본 86,400초(24시간)이며, **API 보안
 {% endstep %}
 
 {% step %}
-### 기밀 데이터 조회 API 호출하기
+### 기밀 데이터 조회 API 호출하기 {#call-confidential-data-api}
 
 발급받은 토큰을 `X-NHN-Authorization` 헤더에 담아 Secure Key Manager API를 호출합니다. `{appkey}`, `{keyid}`, `{access_token}`을 앞서 복사한 실제 값으로 교체하세요.
 
@@ -178,7 +178,7 @@ Secure Key Manager API의 전체 파라미터 명세는 [Secure Key Manager API 
 
 {% endstepper %}
 
-## 응용하기
+## 응용하기 {#advanced-usage}
 
 <table data-view="cards">
   <thead>
@@ -205,7 +205,7 @@ Secure Key Manager API의 전체 파라미터 명세는 [Secure Key Manager API 
   </tbody>
 </table>
 
-## 리소스 정리하기
+## 리소스 정리하기 {#clean-up-resources}
 
 실습 목적으로 따라한 경우, 더 이상 사용하지 않는 리소스를 삭제해 불필요한 과금을 방지합니다.
 
@@ -225,7 +225,7 @@ Secure Key Manager API의 전체 파라미터 명세는 [Secure Key Manager API 
 키 저장소를 삭제하면 저장소에 포함된 모든 키와 접근 제어 설정이 영구적으로 삭제됩니다.
 {% endhint %}
 
-## 용어 알아보기
+## 용어 알아보기 {#glossary}
 
 <table data-full-width="false"><thead><tr><th width="168">용어</th><th width="600">설명</th></tr></thead><tbody><tr><td>인증</td><td>시스템에 접근한 사용자가 등록된 사용자인지를 확인하는 절차</td></tr></tbody></table>
 

@@ -6,7 +6,7 @@ tags:
 
 # NAT Gateway로 프라이빗 서브넷 인터넷 연결 구성하기
 
-## 시작하기 전에
+## 시작하기 전에 {#before-you-begin}
 
 NAT Gateway는 인스턴스의 사설 IP를 플로팅 IP(Floating IP)로 변환해 주는 관리형 서비스입니다. 인터넷 게이트웨이가 연결되지 않은 프라이빗 서브넷의 인스턴스도 이 변환을 거쳐 인터넷에 접근할 수 있습니다. 라우팅 테이블에서 NAT Gateway를 게이트웨이로 지정하면 해당 경로로 나가는 트래픽의 발신지 IP가 NAT Gateway의 플로팅 IP로 바뀌고, 외부에서 이 주소로 접속을 시도하는 인바운드 트래픽은 자동으로 차단됩니다. 아웃바운드 트래픽을 세밀하게 커스터마이징해야 한다면 인스턴스를 직접 운영하는 NAT Instance를 선택할 수 있습니다. 별도 운영 부담 없이 아웃바운드 인터넷 연결만 필요하다면 관리형인 NAT Gateway가 더 간단합니다.
 
@@ -14,7 +14,7 @@ NAT Gateway는 인스턴스의 사설 IP를 플로팅 IP(Floating IP)로 변환�
 
 <img src="../.gitbook/assets/nat-gateway-diagram.svg" alt="" width="100%">
 
-## 사전 준비하기
+## 사전 준비하기 {#prerequisites}
 
 - VPC 안에 퍼블릭 서브넷과 프라이빗 서브넷이 구분되어 있어야 합니다. 프라이빗 서브넷은 인터넷 게이트웨이가 연결되지 않은 라우팅 테이블에 연결되어 있어야 합니다.
 - NAT Gateway는 한국(판교), 한국(평촌) 리전에서만 제공됩니다.
@@ -27,12 +27,12 @@ NAT Gateway는 인스턴스의 사설 IP를 플로팅 IP(Floating IP)로 변환�
 
     이렇게 확보한 플로팅 IP는 잠시 뒤 NAT Gateway 생성 시 지정합니다.
 
-## NAT Gateway 생성 및 라우팅 설정하기
+## NAT Gateway 생성 및 라우팅 설정하기 {#create-nat-gateway-and-routing}
 
 {% stepper %}
 
 {% step %}
-### 퍼블릭 서브넷에 NAT Gateway 생성하기
+### 퍼블릭 서브넷에 NAT Gateway 생성하기 {#create-nat-gateway-in-public-subnet}
 
 프라이빗 서브넷의 트래픽이 최종적으로 이 NAT Gateway를 거쳐 나가므로, NAT Gateway는 인터넷 게이트웨이가 연결된 라우팅 테이블에 속한 서브넷(퍼블릭 서브넷)에 생성해야 합니다.
 
@@ -50,7 +50,7 @@ NAT Gateway는 인스턴스의 사설 IP를 플로팅 IP(Floating IP)로 변환�
 {% endstep %}
 
 {% step %}
-### 프라이빗 서브넷의 라우팅 테이블에 경로 추가하기
+### 프라이빗 서브넷의 라우팅 테이블에 경로 추가하기 {#add-route-to-private-subnet}
 
 NAT Gateway를 만들었다고 해서 프라이빗 서브넷의 트래픽이 자동으로 NAT Gateway로 전달되지는 않습니다. 프라이빗 서브넷이 연결된 라우팅 테이블에 NAT Gateway를 가리키는 경로를 추가해야 실제로 트래픽이 전달됩니다.
 
@@ -72,7 +72,7 @@ NAT Gateway를 만들었다고 해서 프라이빗 서브넷의 트래픽이 자
 
 {% endstepper %}
 
-## 동작 확인하기
+## 동작 확인하기 {#verify-operation}
 
 라우팅 설정은 화면에 별도의 완료 메시지가 나타나지 않으므로, 프라이빗 인스턴스에 접속해 실제로 인터넷 통신이 되는지 직접 확인합니다.
 
@@ -101,7 +101,7 @@ NAT Gateway를 만들었다고 해서 프라이빗 서브넷의 트래픽이 자
     ping -c 4 {nat_floating_ip}
     ```
 
-## 응용하기
+## 응용하기 {#advanced-usage}
 
 <table data-view="cards">
   <thead>
@@ -134,7 +134,7 @@ NAT Gateway를 만들었다고 해서 프라이빗 서브넷의 트래픽이 자
   </tbody>
 </table>
 
-## 리소스 정리하기
+## 리소스 정리하기 {#clean-up-resources}
 
 실습 목적으로 따라 한 경우, 만든 순서의 역순으로 리소스를 삭제해 불필요한 과금을 방지합니다.
 
@@ -146,7 +146,7 @@ NAT Gateway를 만들었다고 해서 프라이빗 서브넷의 트래픽이 자
 플로팅 IP를 삭제한 뒤 같은 주소를 다시 할당받을 수 있다고 보장할 수 없습니다. 다른 용도로 재사용할 계획이 있다면 삭제 전에 다시 한번 확인하세요.
 {% endhint %}
 
-## 용어 알아보기
+## 용어 알아보기 {#glossary}
 
 <table data-full-width="false"><thead><tr><th width="168">용어</th><th width="600">설명</th></tr></thead><tbody><tr><td>인터넷 게이트웨이</td><td>VPC의 리소스를 인터넷에 연결하기 위해 사용되는 서비스</td></tr><tr><td>NAT Gateway</td><td>인터넷 게이트웨이가 연결되지 않은 인스턴스들이 인터넷에 접근할 수 있게 IP 주소를 플로팅 IP로 변환해 주는 서비스</td></tr><tr><td>플로팅 IP</td><td>외부 네트워크와 통신할 수 있도록 별도 요청을 통해 지정된 네트워크로부터 할당받는 IP 주소</td></tr><tr><td>라우팅 테이블</td><td>네트워크 통신을 위해 목적지로 가는 경로 정보를 담고 있는 테이블</td></tr><tr><td>NAT Instance</td><td>프라이빗 네트워크의 인스턴스가 인터넷에 접근할 수 있게 해 주는 NHN Cloud 서비스</td></tr><tr><td>VPC</td><td>논리적으로 분리된 가상의 네트워크</td></tr><tr><td>CIDR</td><td>IP 주소를 효율적으로 사용하기 위한 IP 주소 할당 방법</td></tr></tbody></table>
 

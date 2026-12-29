@@ -28,7 +28,7 @@ tags:
 
 # Network Firewall 생성, 정책 구성 및 로그 전송 설정하기
 
-## 시작하기 전에
+## 시작하기 전에 {#before-you-begin}
 
 Network Firewall은 NHN Cloud에서 사용하는 인프라 자산을 안전하게 보호하기 위해 제공하는 관리형 네트워크 보안 서비스입니다. 별도의 방화벽 제품 없이도 내·외부 통신 경로에 위치한 방화벽을 간편하게 운영할 수 있으며, VPC 간 트래픽과 인바운드·아웃바운드 트래픽을 통합적으로 제어하고 실시간 로그를 기록할 수 있습니다.
 
@@ -49,7 +49,7 @@ Network Firewall, Security Groups, Network ACL은 모두 트래픽을 제어하�
 | 우선순위 | 없음(규칙 합집합 적용) | order 번호로 순서 지정 | 우선순위 번호로 순서 지정 |
 {% endhint %}
 
-## 사전 준비하기
+## 사전 준비하기 {#prerequisites}
 
 이 가이드는 하나의 VPC 안에서 웹 서브넷과 DB 서브넷 사이의 트래픽을 Network Firewall로 제어하는 구성을 예시로 설명합니다.
 
@@ -67,7 +67,7 @@ Network Firewall, Security Groups, Network ACL은 모두 트래픽을 제어하�
 - 웹 서브넷과 DB 서브넷에 인스턴스가 하나씩 생성되어 있어야 합니다. 이 가이드에서는 웹 서브넷의 인스턴스에서 DB 서브넷의 인스턴스로 MySQL 접속을 시도해 정책이 적용되는지 확인하므로, DB 서브넷의 인스턴스에서 MySQL이 3306 포트로 실행 중이어야 합니다. 인스턴스 생성 방법은 [인스턴스 생성](https://docs.nhncloud.com/ko/Compute/Instance/ko/console-guide/#create-instances)을 참고하세요.
 - 트래픽 로그 외부 전송을 위한 Log & Crash Search 서비스가 활성화되어 있어야 합니다. Network Firewall의 트래픽 로그 외부 전송은 Syslog, Object Storage, Log & Crash Search를 지원하며, 이 가이드에서는 Log & Crash Search로 전송하는 경우를 예시로 설명합니다.
 
-## Network Firewall 생성하기
+## Network Firewall 생성하기 {#create-network-firewall}
 
 사전 준비에서 만든 VPC와 트래픽·NAT·외부 전송 서브넷을 지정해 Network Firewall을 생성합니다.
 
@@ -93,7 +93,7 @@ Network Firewall, Security Groups, Network ACL은 모두 트래픽을 제어하�
 Network Firewall은 생성 시점부터 과금이 시작됩니다. 이중화(HA) 구성이 아닌 단일 구성을 선택하면 1대만 과금됩니다.
 {% endhint %}
 
-## Network Firewall 경유 라우팅 설정하기
+## Network Firewall 경유 라우팅 설정하기 {#configure-routing-via-firewall}
 
 서브넷은 생성 시 VPC의 기본 라우팅 테이블에 연결됩니다. 이 상태에서는 웹 서브넷과 DB 서브넷 사이의 트래픽이 Network Firewall을 거치지 않으므로, 두 서브넷에 연결할 라우팅 테이블을 따로 만들고 Network Firewall로 향하는 라우트를 추가합니다.
 
@@ -121,7 +121,7 @@ Network Firewall은 생성 시점부터 과금이 시작됩니다. 이중화(HA)
 서브넷의 인스턴스에 플로팅 IP가 연결되어 있으면 라우팅 테이블을 연결할 수 없습니다. 이 경우 **Network > Floating IP**에서 플로팅 IP 연결을 해제한 뒤 다시 시도하세요. 플로팅 IP를 해제한 인스턴스에 접속하는 방법은 [동작 확인하기](#verify-operation)에서 설명합니다.
 {% endhint %}
 
-## 허용 정책 추가하기
+## 허용 정책 추가하기 {#add-allow-policy}
 
 Network Firewall은 기본 정책이 모든 트래픽 차단(`default-deny`)입니다. 따라서 필요한 트래픽만 명시적으로 허용하는 방식으로 정책을 구성합니다.
 
@@ -130,7 +130,7 @@ Network Firewall은 기본 정책이 모든 트래픽 차단(`default-deny`)입�
 {% stepper %}
 
 {% step %}
-### IP 객체 등록
+### IP 객체 등록 {#register-ip-object}
 
 정책에서 사용할 출발지, 목적지를 IP 객체로 먼저 등록합니다. 객체를 만들어 두면 여러 정책에서 재사용할 수 있고, IP 대역이 변경되더라도 객체만 수정하면 됩니다.
 
@@ -154,7 +154,7 @@ Network Firewall은 기본 정책이 모든 트래픽 차단(`default-deny`)입�
 {% endstep %}
 
 {% step %}
-### 포트 객체 등록
+### 포트 객체 등록 {#register-port-object}
 
 정책에서 목적지 포트로 사용할 포트 객체를 등록합니다.
 
@@ -171,7 +171,7 @@ Network Firewall은 기본 정책이 모든 트래픽 차단(`default-deny`)입�
 {% endstep %}
 
 {% step %}
-### 정책 추가
+### 정책 추가 {#add-policy}
 
 등록한 객체를 출발지, 목적지, 목적지 포트로 지정해 허용 정책을 추가합니다.
 
@@ -212,9 +212,9 @@ Network Firewall은 기본 정책이 모든 트래픽 차단(`default-deny`)입�
 
 {% endstepper %}
 
-## 로그 확인 및 Log & Crash Search 연동하기
+## 로그 확인 및 Log & Crash Search 연동하기 {#check-logs-and-integrate-lcs}
 
-### 콘솔에서 로그 확인하기
+### 콘솔에서 로그 확인하기 {#check-logs-in-console}
 
 정책에 로깅을 활성화했다면, **로그** 탭에서 트래픽 로그를 조회할 수 있습니다.
 
@@ -239,7 +239,7 @@ Network Firewall은 기본 정책이 모든 트래픽 차단(`default-deny`)입�
 - **엑셀 내려받기**를 클릭해 조회 결과를 다운로드할 수 있습니다.
 {% endhint %}
 
-### 기본 차단 정책 로그 활성화하기
+### 기본 차단 정책 로그 활성화하기 {#enable-default-deny-logging}
 
 기본 정책인 `default-deny`는 별도로 로깅을 활성화해야 로그가 기록됩니다.
 
@@ -253,7 +253,7 @@ Network Firewall은 기본 정책이 모든 트래픽 차단(`default-deny`)입�
 
 이 설정을 활성화하면 어떤 정책에도 해당하지 않아 기본 차단된 트래픽도 로그에 기록됩니다. 차단된 트래픽의 출발지와 목적지를 파악할 수 있어 정책 누락을 발견하는 데 유용합니다.
 
-### Log & Crash Search로 로그 전송하기
+### Log & Crash Search로 로그 전송하기 {#send-logs-to-lcs}
 
 Network Firewall 콘솔의 **로그** 탭은 단기 조회에 적합합니다. 장기 보관이나 검색·알림이 필요하다면 Log & Crash Search로 로그를 전송하세요.
 
@@ -277,7 +277,7 @@ Network Firewall 콘솔의 **로그** 탭은 단기 조회에 적합합니다. �
 
 웹 서브넷의 인스턴스에 접속해 정책이 의도한 대로 동작하는지 확인합니다.
 
-### 웹 인스턴스 접속 경로 설정하기
+### 웹 인스턴스 접속 경로 설정하기 {#set-web-instance-access-path}
 
 웹 서브넷과 DB 서브넷의 트래픽은 모두 Network Firewall을 경유하므로 인스턴스에 플로팅 IP를 직접 연결할 수 없습니다. 대신 플로팅 IP로 들어온 접속을 Network Firewall이 웹 서브넷의 인스턴스로 전달하도록 목적지 NAT를 설정하고, 이 접속을 허용하는 정책을 추가합니다.
 
@@ -315,7 +315,7 @@ Network Firewall 콘솔의 **로그** 탭은 단기 조회에 적합합니다. �
 
 7. **적용**을 클릭하세요.
 
-### 정책 동작 확인하기
+### 정책 동작 확인하기 {#verify-policy-operation}
 
 1. 접속에 사용할 PC에서 웹 서브넷의 인스턴스에 SSH로 접속합니다.
 
@@ -351,7 +351,7 @@ Network Firewall 콘솔의 **로그** 탭은 단기 조회에 적합합니다. �
 
     응답 없이 시간 초과로 끝나면 `default-deny` 정책으로 차단된 것입니다. 기본 차단 정책 로그를 활성화했다면 **로그 > 트래픽** 탭에서 정책 이름이 `default-deny`인 로그도 확인할 수 있습니다.
 
-## 응용하기
+## 응용하기 {#advanced-usage}
 
 <table data-view="cards">
   <thead>
@@ -384,7 +384,7 @@ Network Firewall 콘솔의 **로그** 탭은 단기 조회에 적합합니다. �
   </tbody>
 </table>
 
-## 리소스 정리하기
+## 리소스 정리하기 {#clean-up-resources}
 
 실습 목적으로 따라한 경우, 더 이상 사용하지 않는 리소스를 삭제해 불필요한 과금을 방지합니다.
 
@@ -408,7 +408,7 @@ Network Firewall을 삭제하면 등록된 정책, 객체, NAT 설정이 함께 
 
 6. 이 가이드를 위해 VPC와 서브넷, 인터넷 게이트웨이를 새로 만들었다면 **Network** 메뉴에서 서브넷, 인터넷 게이트웨이, VPC 순서로 삭제하세요.
 
-## 용어 알아보기
+## 용어 알아보기 {#glossary}
 
 <table data-full-width="false"><thead><tr><th width="168">용어</th><th width="600">설명</th></tr></thead><tbody><tr><td>Network Firewall</td><td>NHN Cloud에서 사용하는 인프라 자산을 안전하게 보호하기 위해 사용하는 네트워크 방화벽 서비스</td></tr><tr><td>방화벽</td><td>미리 정의된 보안 규칙에 기반하여 들어오고 나가는 네트워크 트래픽을 모니터링하고 제어하는 네트워크 보안 시스템</td></tr><tr><td>트래픽</td><td>일정 시간 동안 네트워크를 통해 송수신되는 데이터의 양</td></tr><tr><td>ACL</td><td>접근 제어 목록. 네트워크의 유입/유출 트래픽을 제어하는 기능</td></tr><tr><td>허용 정책</td><td>조건에 맞는 트래픽을 통과시키는 정책. 모든 트래픽이 차단된 상태에서 필요한 통신만 여는 데 사용함</td></tr><tr><td>보안 그룹</td><td>인스턴스의 송수신 트래픽을 제어하는 기능</td></tr><tr><td>VPC</td><td>가상 사설 클라우드. 논리적으로 분리된 가상의 네트워크</td></tr><tr><td>서브넷</td><td>Subnetwork를 의미하며, IP 네트워크를 더 작은 단위로 세분화한 IP 주소 영역</td></tr><tr><td>CIDR</td><td>클래스 없는 도메인 간 라우팅 기법이자, IP 주소를 효율적으로 사용하기 위한 IP 주소 할당 방법. '사이더' 또는 'CIDR[씨아이디알]'로 읽음</td></tr><tr><td>목적지 NAT</td><td>외부에서 플로팅 IP로 들어온 트래픽의 목적지를 내부 인스턴스의 사설 IP 주소로 바꿔 전달하는 설정</td></tr></tbody></table>
 

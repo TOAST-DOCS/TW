@@ -25,7 +25,7 @@ tags:
 
 # Cloud Monitoring에서 임계치 기반 알림 설정하기
 
-## 시작하기 전에
+## 시작하기 전에 {#before-you-begin}
 
 Cloud Monitoring은 인스턴스를 비롯한 NHN Cloud 리소스의 시스템 및 서비스 지표를 자동으로 수집하고 알림을 제공하는 서비스입니다. 대시보드와 차트를 생성해 실시간으로 지표를 조회할 수 있으며, 임계치를 설정해 이를 초과한 지표에 대한 알림을 이메일, SMS 등으로 전파할 수 있습니다.
 
@@ -33,13 +33,13 @@ Cloud Monitoring은 인스턴스를 비롯한 NHN Cloud 리소스의 시스템 �
 
 <img src="../.gitbook/assets/cloud-monitoring-alarm-policy-architecture.svg" alt="" width="100%">
 
-## 사전 준비하기
+## 사전 준비하기 {#prerequisites}
 
 - Cloud Monitoring은 프로젝트 생성 시 기본으로 제공되는 서비스이므로 별도 활성화가 필요하지 않습니다.
 - 알림을 설정할 인스턴스가 하나 이상 생성되어 있어야 합니다.
 - 알림을 수신할 **알림 수신 그룹**이 프로젝트에 등록되어 있어야 합니다. 알림 수신 그룹은 **프로젝트 관리 > 알림 수신 그룹**에서 생성할 수 있습니다. 자세한 내용은 [콘솔 가이드](https://docs.nhncloud.com/ko/nhncloud/ko/console-guide/#project-alarm-group)를 참고하세요.
 
-## 알림 생성하기
+## 알림 생성하기 {#create-alarm}
 
 1. NHN Cloud 콘솔에서 **Monitoring > Cloud Monitoring**을 클릭하세요.
 2. 왼쪽 메뉴에서 **알림 관리**를 선택한 뒤 **알림 설정** 탭에서 **+ 알림 생성**을 클릭하세요.
@@ -47,7 +47,7 @@ Cloud Monitoring은 인스턴스를 비롯한 NHN Cloud 리소스의 시스템 �
 {% stepper %}
 
 {% step %}
-### 기본 정보 입력하기
+### 기본 정보 입력하기 {#enter-basic-info}
 
 **기본 정보** 영역에서 알림의 기본 정보를 입력합니다.
 * **이름**: 알림을 식별할 수 있는 이름을 입력합니다. 최대 40자까지 입력할 수 있습니다. 운영 중 알림이 여러 개 쌓이므로 대상과 조건을 한눈에 알 수 있는 이름이 좋습니다(예: `web-server-cpu-high`).
@@ -57,7 +57,7 @@ Cloud Monitoring은 인스턴스를 비롯한 NHN Cloud 리소스의 시스템 �
 {% endstep %}
 
 {% step %}
-### 알림 조건 설정하기
+### 알림 조건 설정하기 {#configure-alarm-conditions}
 
 **알림 설정** 영역에서 어떤 지표가 어떤 조건을 충족하면 알림을 발생시킬지 정합니다.
 
@@ -102,7 +102,7 @@ Cloud Monitoring은 인스턴스를 비롯한 NHN Cloud 리소스의 시스템 �
 {% endstep %}
 
 {% step %}
-### 알림 수신 대상 지정하기
+### 알림 수신 대상 지정하기 {#set-alarm-recipients}
 
 **알림 수신 대상** 영역에서 알림을 받을 수신 그룹을 선택합니다.
 
@@ -120,7 +120,7 @@ Cloud Monitoring은 인스턴스를 비롯한 NHN Cloud 리소스의 시스템 �
 
 {% endstepper %}
 
-## 동작 확인하기
+## 동작 확인하기 {#verify-operation}
 
 알림이 정상적으로 동작하는지 확인하려면 다음을 수행합니다.
 
@@ -136,7 +136,7 @@ Cloud Monitoring은 인스턴스를 비롯한 NHN Cloud 리소스의 시스템 �
   * 신규 Agent의 설치 방법과 Agent별 지원 지표는 [Instance 신규 지표 연동 가이드](https://docs.nhncloud.com/ko/Monitoring/Cloud%20Monitoring/ko/new-instance-metric/)를 참고하세요.
 {% endhint %}
 
-## 응용하기
+## 응용하기 {#advanced-usage}
 
 <table data-view="cards">
   <thead>
@@ -169,7 +169,7 @@ Cloud Monitoring은 인스턴스를 비롯한 NHN Cloud 리소스의 시스템 �
   </tbody>
 </table>
 
-## 리소스 정리하기
+## 리소스 정리하기 {#clean-up-resources}
 
 실습 목적으로 따라한 경우, 더 이상 사용하지 않는 알림을 삭제합니다.
 
@@ -178,7 +178,7 @@ Cloud Monitoring은 인스턴스를 비롯한 NHN Cloud 리소스의 시스템 �
 
 사전 준비에서 알림 수신 그룹을 새로 만들었다면 **프로젝트 관리 > 알림 수신 그룹**에서 삭제하세요.
 
-## 용어 알아보기
+## 용어 알아보기 {#glossary}
 
 <table data-full-width="false"><thead><tr><th width="168">용어</th><th width="600">설명</th></tr></thead><tbody><tr><td>임계치</td><td>알림을 발생시키는 기준값입니다. 지표가 설정한 비교 조건(이상, 이하, 초과, 미만 등)을 충족하면 알림이 발생합니다.</td></tr><tr><td>리소스 유형</td><td>모니터링 지표를 분류하는 상위 카테고리입니다. Instance 서비스의 경우 CPU, Memory, Disk, Network 등이 있습니다.</td></tr><tr><td>지표</td><td>리소스 유형 하위의 개별 모니터링 항목입니다. 예를 들어 CPU 리소스 유형에는 CPU 사용률, CPU 평균 부하 등의 지표가 있습니다.</td></tr><tr><td>모니터링 Agent</td><td>인스턴스에 설치되어 시스템 지표를 수집하고 Cloud Monitoring으로 전송하는 프로그램입니다. 기존 Agent와 신규 Agent가 있으며, 종류에 따라 수집하는 지표가 다릅니다.</td></tr><tr><td>필터</td><td>알림 적용 범위를 특정 인스턴스나 리전으로 좁히는 조건입니다. 설정하지 않으면 해당 서비스의 모든 인스턴스에 알림이 적용됩니다.</td></tr><tr><td>지속 시간</td><td>조건 충족 상태가 유지되어야 알림이 발생하는 최소 시간(분 단위)입니다. 일시적인 부하 급증에 의한 불필요한 알림을 방지합니다.</td></tr><tr><td>알림 수신 그룹</td><td>알림을 받을 멤버를 묶어 관리하는 그룹입니다. **프로젝트 관리 > 알림 수신 그룹**에서 생성할 수 있습니다.</td></tr></tbody></table>
 

@@ -6,7 +6,7 @@ tags:
 
 # Gamebase 연동 후 푸시 메시지 발송까지 완료하기
 
-## 시작하기 전에
+## 시작하기 전에 {#before-you-begin}
 
 Gamebase는 게임 개발에 필요한 로그인, 결제, 푸시 등 공통 기능을 제공하는 NHN Cloud의 게임 플랫폼입니다. Gamebase는 내부적으로 NHN Cloud Push 서비스를 이용해 Android·iOS 앱으로 푸시 메시지를 발송합니다. 인증 정보 등록부터 발송까지 Gamebase 콘솔에서만 설정하면 되며, **Notification > Push** 서비스를 별도로 활성화하거나 설정할 필요는 없습니다.
 
@@ -16,7 +16,7 @@ Gamebase는 게임 개발에 필요한 로그인, 결제, 푸시 등 공통 기�
 
 <img src="../.gitbook/assets/gamebase-push-flow-diagram.svg" alt="" width="100%">
 
-## 사전 준비하기
+## 사전 준비하기 {#prerequisites}
 
 - Gamebase 서비스가 활성화되어 있고, 클라이언트에 로그인 기능이 구현되어 있어야 합니다.
 - Android 앱이라면 FCM 연동을 위해 Firebase 콘솔에서 다음 두 파일을 준비합니다. 두 파일은 용도가 달라서 혼동하면 인증 정보 등록 오류가 발생할 수 있습니다.
@@ -45,12 +45,12 @@ Gamebase는 게임 개발에 필요한 로그인, 결제, 푸시 등 공통 기�
 
     Xcode에서는 **Targets > Capabilities > Push Notifications**를 켜야 APNs로 메시지를 받을 수 있습니다. 자동 생성된 `.entitlements` 파일의 `APS Environment` 값은 Sandbox APNs라면 `development`, 운영 APNs라면 `production`으로 설정합니다. 자세한 설정은 [iOS SDK 사용 가이드 > 시작하기](https://docs.nhncloud.com/ko/Game/Gamebase/ko/ios-started/)와 [iOS 푸시 가이드](https://docs.nhncloud.com/ko/Game/Gamebase/ko/ios-push/)를 참고하세요.
 
-## Gamebase 콘솔과 SDK에 푸시 연동하기
+## Gamebase 콘솔과 SDK에 푸시 연동하기 {#integrate-push-with-gamebase}
 
 {% stepper %}
 
 {% step %}
-### 인증 정보 등록하기
+### 인증 정보 등록하기 {#register-auth-credentials}
 
 1. Gamebase 콘솔에서 대상 앱의 **푸시 > 인증서** 화면으로 이동하세요.
 
@@ -73,7 +73,7 @@ Gamebase는 게임 개발에 필요한 로그인, 결제, 푸시 등 공통 기�
 {% endstep %}
 
 {% step %}
-### 푸시 토큰 등록하기
+### 푸시 토큰 등록하기 {#register-push-token}
 
 클라이언트 로그인이 끝난 뒤, SDK에서 푸시 토큰을 등록하는 코드를 추가하세요. 로그인 전에 토큰을 등록하면 어떤 사용자의 디바이스인지 식별할 수 없으므로, 반드시 로그인 성공 콜백 이후에 호출합니다.
 
@@ -105,7 +105,7 @@ Android에서는 로그인 전에 호출하면 5101 오류(상세 코드 102)가
 
 {% endstepper %}
 
-## 동작 확인하기
+## 동작 확인하기 {#verify-operation}
 
 테스트 메시지를 보내 인증 정보와 토큰 등록이 올바르게 연동되었는지 확인합니다.
 
@@ -124,7 +124,7 @@ Android에서는 로그인 전에 호출하면 5101 오류(상세 코드 102)가
 
     Android 8.0(API 26) 이상 디바이스에서도 별도 채널 설정 없이 정상적으로 알림을 받을 수 있습니다. Gamebase가 서버 측에서 채널 값을 자동으로 지정해 주기 때문입니다. 수신되지 않는다면 앱이 포그라운드 상태는 아닌지, 앞에서 등록한 인증 정보나 토큰 등록 코드가 올바른지 다시 확인합니다.
 
-## 응용하기
+## 응용하기 {#advanced-usage}
 
 <table data-view="cards">
   <thead>
@@ -151,7 +151,7 @@ Android에서는 로그인 전에 호출하면 5101 오류(상세 코드 102)가
   </tbody>
 </table>
 
-## 용어 알아보기
+## 용어 알아보기 {#glossary}
 
 <table data-full-width="false"><thead><tr><th width="168">용어</th><th width="600">설명</th></tr></thead><tbody><tr><td>FCM</td><td>Android·iOS·웹 애플리케이션으로 메시지와 알림을 보낼 수 있도록 지원하는 크로스 플랫폼 클라우드 서비스</td></tr><tr><td>APNs</td><td>타사 앱 개발자가 Apple 디바이스에 설치된 앱으로 알림을 보낼 수 있도록 지원하는 Apple의 플랫폼 알림 서비스</td></tr></tbody></table>
 

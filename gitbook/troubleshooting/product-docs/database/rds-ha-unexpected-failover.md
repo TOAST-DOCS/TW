@@ -5,17 +5,17 @@ tags:
 
 # RDS for MySQL에서 예기치 않은 장애 조치가 발생합니다
 
-## 증상
+## 증상 {#symptoms}
 
 - **이벤트** 탭에 `INSTC_26_00`(DB 인스턴스 장애 조치 발생)과 `INSTC_26_01`(DB 인스턴스 장애 조치 완료) 이벤트가 기록됩니다.
 - 기존 Primary는 Failed Over Primary가 되고, Standby가 새 Primary가 됩니다.
 - 장애 조치가 진행되는 동안 애플리케이션 연결이 끊깁니다.
 
-## 진단 흐름도
+## 진단 흐름도 {#diagnosis-flow}
 
 <img src="../.gitbook/assets/rds-ha-unexpected-failover-diagnosis-flow.svg" alt="" width="100%">
 
-## 원인 확인 전 알아두기
+## 원인 확인 전 알아두기 {#before-identifying-cause}
 
 장애 조치의 원인은 다양하며, 일부 현상만으로 원인을 특정할 수 없습니다. 원인을 확인하기 전에 다음 사항을 알아두세요.
 
@@ -28,18 +28,18 @@ tags:
 원인을 확인하려면 재구축 전에 반드시 **Failed Over Primary 복구**를 먼저 시도하세요.
 {% endhint %}
 
-## 원인 확인
+## 원인 확인 {#identify-cause}
 
 아래 단계를 순서대로 진행하면 장애 조치의 원인을 좁히고 고가용성 구성을 복원할 수 있습니다.
 
-### 1단계: 발생 일시와 Ping 간격 확인
+### 1단계: 발생 일시와 Ping 간격 확인 {#step-1-check-timestamp-and-ping}
 
 1. **RDS for MySQL > DB 인스턴스**에서 대상 DB 인스턴스를 선택하고, 하단 상세 정보의 **이벤트** 탭에서 `INSTC_26_00` 이벤트의 발생 일시를 기록합니다.
 2. **RDS for MySQL > DB 인스턴스**에서 DB 인스턴스 그룹 행을 선택하고, 하단 상세 정보의 **기본 정보** 탭에서 Ping 간격과 Ping 방식을 확인합니다.
 3. 문제가 시작된 시점은 발생 일시에서 4 × Ping 간격을 뺀 시점보다 앞입니다.
    - 예: Ping 간격이 3초면 12초 전, 60초면 4분 전, 600초면 40분 전입니다.
 
-### 2단계: 지표 확인
+### 2단계: 지표 확인 {#step-2-check-metrics}
 
 **RDS for MySQL > 서버 대시보드**에서 Failed Over Primary를 선택합니다.
 아래 표의 차트는 **기본 시스템 지표**와 **기본 MySQL 지표** 레이아웃에서 확인할 수 있습니다.
@@ -58,7 +58,7 @@ tags:
 
 위 지표에서 특이점을 찾지 못했다면 3단계에서 로그로 확인합니다.
 
-### 3단계: 고가용성 복원과 로그 확인
+### 3단계: 고가용성 복원과 로그 확인 {#step-3-check-ha-restore-and-logs}
 
 Failed Over Primary를 처리하기 전까지는 다음 장애 조치가 수행되지 않습니다.
 원인과 상관없이 아래 순서로 고가용성 구성을 복원합니다.
@@ -85,7 +85,7 @@ Failed Over Primary를 처리하기 전까지는 다음 장애 조치가 수행�
 재구축하려면 유효한 백업과 복원에 필요한 스토리지 여유가 있어야 합니다.
 {% endhint %}
 
-## 추정 원인에 따른 해결 방법
+## 추정 원인에 따른 해결 방법 {#solutions-by-suspected-cause}
 
 | 추정 원인 | 해결 방법 | 비고 |
 | --- | --- | --- |
@@ -95,7 +95,7 @@ Failed Over Primary를 처리하기 전까지는 다음 장애 조치가 수행�
 | 과부하 | - 슬로 쿼리 로그에서 확인 구간의 쿼리를 찾아 튜닝합니다.<br>- 부하가 계속 높다면 인스턴스 타입을 올리거나 읽기 복제본으로 읽기 부하를 나눕니다. | |
 | global lock | - Ping 방식이 INSERT일 때 `FLUSH TABLES WITH READ LOCK`이 실행되면 감시 프로세스의 INSERT가 실패합니다.<br>- 확인 구간에 이 문을 실행하는 작업이 있었는지 확인합니다(예: 외부 백업 도구, `mysqldump --master-data`).<br>- 외부 백업 도구 대신 RDS for MySQL의 백업 기능을 사용합니다.<br>- 꼭 수행해야 하는 작업이면 Primary의 드롭다운 메뉴에서 **고가용성 일시 중지**를 클릭한 뒤 실행하고, 작업이 끝나면 **고가용성 다시 시작**을 클릭합니다. | |
 
-## 문의하기
+## 문의하기 {#contact-us}
 
 위 단계로 원인을 찾지 못했거나 복구에 실패했다면 [NHN Cloud 고객지원](https://www.nhncloud.com/kr/support/inquiry)에 문의하세요.
 아래 정보를 함께 보내 주시면 진단이 빨라집니다.

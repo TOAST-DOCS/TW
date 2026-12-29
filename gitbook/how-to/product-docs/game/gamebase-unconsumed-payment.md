@@ -5,7 +5,7 @@ tags:
 
 # Gamebase 미소비 결제 건 조회하고 재처리하기
 
-## 시작하기 전에
+## 시작하기 전에 {#before-you-begin}
 
 Gamebase Purchase(IAP)는 Google Play, App Store, ONE Store 등 여러 스토어의 인앱 결제(in-app purchase, 모바일 앱 내 결제 시스템을 통해 결제가 이루어지는 방식)를 하나의 SDK와 서버 API로 통합해 처리하는 Gamebase의 결제 기능입니다. 스토어 결제가 끝나면 게임 클라이언트는 게임 서버에 소비 처리를 요청하고, 게임 서버는 아이템을 지급한 뒤 Gamebase의 소비(consume) API를 호출해 결제 처리를 마쳤음을 알립니다. 이 호출까지 이르지 못하면 결제는 완료됐지만 아이템은 지급되지 않은 **미소비(not consumed)** 건이 남습니다. 미소비는 오류가 아니라, 지급이 실패하더라도 나중에 복구할 수 있도록 Gamebase가 결제 기록을 남겨 두는 의도된 방어 로직입니다.
 
@@ -13,13 +13,13 @@ Gamebase Purchase(IAP)는 Google Play, App Store, ONE Store 등 여러 스토어
 
 <img src="../.gitbook/assets/gamebase-unconsumed-payment-flow-diagram.svg" alt="" width="100%">
 
-## 사전 준비하기
+## 사전 준비하기 {#prerequisites}
 
 - Gamebase IAP 연동이 완료되어 있어야 합니다. 즉, 스토어 결제 요청과 첫 소비 처리가 정상 동작하는 상태여야 합니다.
 - 게임 서버에서 Gamebase Server API를 호출할 수 있어야 합니다. 요청 헤더의 `X-Secret-Key`에 Gamebase 콘솔에서 발급한 시크릿(secret, API 키처럼 민감한 데이터를 안전하게 저장하고 관리하는 데 쓰이는 값)을 실어야 하며, 앱 ID(`appId`)는 요청 경로의 변수로 전달합니다.
 - 결제 아이템 지급 로직이 게임 서버에 이미 구현되어 있어야 합니다. 이 가이드는 미소비 건에 대해 지급 로직을 다시 실행하고 Gamebase에 소비 처리를 알리는 흐름을 다룹니다.
 
-## 미소비 건 조회하고 재처리하기
+## 미소비 건 조회하고 재처리하기 {#query-and-reprocess-unconsumed}
 
 미소비 건은 다음과 같은 상황에서 발생합니다.
 
@@ -32,7 +32,7 @@ Gamebase Purchase(IAP)는 Google Play, App Store, ONE Store 등 여러 스토어
 {% stepper %}
 
 {% step %}
-### 미소비 목록 조회하기
+### 미소비 목록 조회하기 {#query-unconsumed-list}
 
 1. 클라이언트에서 아래 다섯 시점에 미소비 목록을 조회하세요. [Gamebase Android SDK 결제 가이드](https://docs.nhncloud.com/ko/Game/Gamebase/ko/aos-purchase/#list-non-consumed-items)가 권장하는 재처리 호출 시점입니다.
 
@@ -79,7 +79,7 @@ Gamebase Purchase(IAP)는 Google Play, App Store, ONE Store 등 여러 스토어
 {% endstep %}
 
 {% step %}
-### 지급 대상 확인하고 아이템 지급하기
+### 지급 대상 확인하고 아이템 지급하기 {#verify-and-grant-items}
 
 1. 조회한 `paymentSeq`가 게임 DB에 이미 기록되어 있는지 확인하세요.
 
@@ -104,7 +104,7 @@ Gamebase Purchase(IAP)는 Google Play, App Store, ONE Store 등 여러 스토어
 {% endstep %}
 
 {% step %}
-### 소비 처리 완료하기
+### 소비 처리 완료하기 {#complete-consumption}
 
 게임 서버에서 Consume API를 호출해 소비 처리를 완료하세요. 아이템을 지급했다는 사실을 Gamebase에 알려야 다음 조회부터 이 건이 미소비 목록에서 빠집니다.
 
@@ -117,11 +117,11 @@ POST /tcgb-inapp/v1.3/apps/{appId}/consume
 
 {% endstepper %}
 
-## 동작 확인하기
+## 동작 확인하기 {#verify-operation}
 
 재처리가 끝났는지 확인하려면 **미소비 목록 조회하기**의 클라이언트 또는 서버 조회를 다시 실행하세요. 방금 처리한 건이 더 이상 나타나지 않으면 정상적으로 재처리된 것입니다. 계속 남아 있다면 지급 또는 소비 처리 중 하나가 실패했다는 뜻이므로 게임 서버 로그를 확인합니다.
 
-## 응용하기
+## 응용하기 {#advanced-usage}
 
 <table data-view="cards">
   <thead>
@@ -154,7 +154,7 @@ POST /tcgb-inapp/v1.3/apps/{appId}/consume
   </tbody>
 </table>
 
-## 용어 알아보기
+## 용어 알아보기 {#glossary}
 
 <table data-full-width="false"><thead><tr><th width="168">용어</th><th width="600">설명</th></tr></thead><tbody><tr><td>인앱 결제</td><td>모바일 앱 내 결제 시스템을 통해 결제가 이루어지는 방식</td></tr><tr><td>시크릿</td><td>사용자 이름, 비밀번호, API 키와 같은 민감한 데이터를 안전하게 저장하고 관리하는 데 사용하는 객체</td></tr><tr><td>구독</td><td>상품이나 서비스를 일시불로 구매하지 않고 정기적으로 사용료를 지급하는 방식</td></tr></tbody></table>
 

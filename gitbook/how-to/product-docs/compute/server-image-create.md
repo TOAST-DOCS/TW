@@ -6,7 +6,7 @@ tags:
 
 # Image로 인스턴스 복제하기
 
-## 시작하기 전에
+## 시작하기 전에 {#before-you-begin}
 
 이미지는 운영체제와 애플리케이션을 담은 가상 디스크로, 인스턴스의 루트 블록 스토리지를 생성하는 데 사용됩니다. Image는 이 이미지를 생성하고 관리하는 서비스로, NHN Cloud가 제공하는 공용 이미지를 그대로 사용하거나 운영 중인 인스턴스로 직접 이미지를 생성할 수 있습니다.
 
@@ -16,14 +16,14 @@ tags:
 
 <img src="../.gitbook/assets/server-image-create-flow.svg" alt="" width="100%">
 
-## 사전 준비하기
+## 사전 준비하기 {#prerequisites}
 
 - 이미지를 생성할 인스턴스가 필요합니다. 이 가이드는 Ubuntu 인스턴스를 기준으로 설명합니다.
 - 이미지 생성 이후의 초기화 작업을 위해 인스턴스에 **최소 100KB의 여유 공간**이 필요합니다.
 - Linux 인스턴스는 이미지를 생성하기 전에 **machine-id를 초기화**하기를 권장합니다. 초기화하지 않으면 그 이미지로 생성한 인스턴스끼리 machine-id가 중복되어 예기치 못한 문제가 생길 수 있습니다. 절차는 [Linux machine-id 초기화 가이드](https://docs.nhncloud.com/ko/Compute/Image/ko/console-guide/#guide-for-initialization-of-linux-machine-id)를 참고하세요.
 - Windows 인스턴스로 진행한다면 이미지를 생성하기 전에 **Sysprep으로 하드웨어와 사용자에 종속된 정보를 지우는 초기화 작업**이 필요하고, 초기화한 인스턴스를 중지한 다음 이미지를 생성합니다. 절차가 원본 이미지 버전에 따라 다르므로 [Windows Sysprep 가이드](https://docs.nhncloud.com/ko/Compute/Image/ko/console-guide/#guide-for-windows-sysprep)를 참고하세요.
 
-## 이미지 생성하기
+## 이미지 생성하기 {#create-image}
 
 1. NHN Cloud 콘솔에서 **Compute > Instance**를 클릭하세요.
 
@@ -55,7 +55,7 @@ tags:
 
 9. 이미지 생성이 완료되면 **Compute > Instance**로 돌아가 원본 인스턴스를 선택하고 **더 보기(...)** 를 클릭한 다음 **인스턴스 시작**을 클릭하세요.
 
-## 만든 이미지로 인스턴스 생성하기
+## 만든 이미지로 인스턴스 생성하기 {#create-instance-from-image}
 
 1. **Compute > Instance**에서 **+ 인스턴스 생성**을 클릭하세요.
 
@@ -85,7 +85,7 @@ tags:
 플로팅 IP를 연결하지 않아도 부팅 상태를 확인할 수 있습니다. 인스턴스를 선택한 뒤 하단 상세 정보의 **기본 정보** 탭에서 **로그 보기**나 **스크린숏 보기**를 클릭하세요. 접속해서 확인하려면 플로팅 IP를 연결하고 보안 그룹에서 SSH(22번 포트) 접속을 허용하세요.
 {% endhint %}
 
-## 응용하기
+## 응용하기 {#advanced-usage}
 
 <table data-view="cards">
   <thead>
@@ -118,7 +118,7 @@ tags:
   </tbody>
 </table>
 
-## 리소스 정리하기
+## 리소스 정리하기 {#clean-up-resources}
 
 실습으로 만든 리소스는 사용을 마치면 삭제하세요. 인스턴스는 생성한 시점부터 과금되고, 이미지도 생성한 시점부터 블록 스토리지 크기만큼 과금됩니다.
 
@@ -130,7 +130,7 @@ tags:
 이미지를 삭제하면 복구할 수 없습니다. 삭제 보호를 **사용**으로 설정했다면 **삭제 보호 설정 변경**으로 먼저 해제해야 합니다.
 {% endhint %}
 
-## 용어 알아보기
+## 용어 알아보기 {#glossary}
 
 <table data-full-width="false"><thead><tr><th width="168">용어</th><th width="600">설명</th></tr></thead><tbody><tr><td>이미지</td><td>애플리케이션을 실행하기 위해 필요한 모든 소프트웨어 및 설정이 패키징된 가상 디스크</td></tr><tr><td>개인 이미지</td><td>공용 이미지를 토대로 사용자가 자신이 원하는 구성으로 생성한 이미지</td></tr><tr><td>인스턴스</td><td>가상의 CPU, 메모리, 기본 디스크로 구성된 가상 서버</td></tr><tr><td>블록 스토리지</td><td>데이터를 블록 단위로 나눠서 저장하는 블록 수준 데이터 스토리지로, 인스턴스 기본 디스크 외에 추가로 연결하여 사용할 수 있음</td></tr><tr><td>스냅숏</td><td>특정 시점의 스토리지 데이터를 저장하고, 장애나 데이터 손상 시 해당 시점의 데이터를 원하는 서버로 복구할 수 있는 기능</td></tr></tbody></table>
 
