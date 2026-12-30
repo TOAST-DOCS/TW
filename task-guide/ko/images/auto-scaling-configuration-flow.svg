@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 768 700" width="768" height="700">
-  <rect width="768" height="700" fill="#F7F7F7"/>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 768 744" width="768" height="744">
+  <rect width="768" height="744" fill="#F7F7F7"/>
   <title id="title">Auto Scale 자동 확장·감축 구성</title>
   <desc id="desc">사용자 트래픽이 플로팅 IP를 거쳐 로드 밸런서에 도달하고, 로드 밸런서가 스케일링 그룹에 속한 인스턴스로 트래픽을 분산합니다. Auto Scale은 그룹에 속한 인스턴스의 평균 CPU 사용률을 감시해 조건이 충족되면 인스턴스를 자동으로 생성하거나 삭제하고, 새로 생성된 인스턴스는 로드 밸런서 멤버로 자동 등록됩니다.</desc>
 
@@ -21,64 +21,64 @@
   </defs>
 
   <!-- 사용자 -->
-  <circle cx="384" cy="38" r="26" fill="#FFFFFF"/>
-  <g transform="translate(366.6, 20.6) scale(0.6)">
+  <circle cx="384" cy="58" r="26" fill="#FFFFFF"/>
+  <g transform="translate(366.6, 40.6) scale(0.6)">
     <circle cx="29" cy="17" r="10" fill="#125DE6"/>
     <path fill-rule="evenodd" clip-rule="evenodd" d="M50 50C50 37.2174 40.598 29 29 29C17.402 29 8 37.2174 8 50H50Z" fill="#125DE6"/>
   </g>
-  <text class="lbl cap" x="384" y="84" text-anchor="middle">사용자 트래픽</text>
+  <text class="lbl cap" x="384" y="104" text-anchor="middle">사용자 트래픽</text>
 
   <!-- Arrow: 사용자 → Floating IP -->
-  <line x1="384" y1="94" x2="384" y2="122" stroke="#8B8B8B" stroke-width="2" marker-end="url(#ar-gray)"/>
+  <line x1="384" y1="114" x2="384" y2="142" stroke="#8B8B8B" stroke-width="2" marker-end="url(#ar-gray)"/>
 
   <!-- Floating IP -->
-  <rect x="294" y="130" width="180" height="88" rx="6" fill="#125DE6"/>
-  <circle cx="384" cy="158" r="20" fill="#FFFFFF"/>
-  <g transform="translate(372, 146) scale(0.6)">
+  <rect x="294" y="150" width="180" height="88" rx="6" fill="#125DE6"/>
+  <circle cx="384" cy="178" r="20" fill="#FFFFFF"/>
+  <g transform="translate(372, 166) scale(0.6)">
     <path d="M20 4C25.2674 4 29.7388 7.39496 31.3535 12.1152C35.1271 12.7584 38 16.0431 38 20C38 24.4183 34.4183 28 30 28H22V32H28V36H12V32H18V28H10C6.68629 28 4 25.3137 4 22C4 19.3859 5.67213 17.1632 8.00488 16.3408C8.00173 16.2276 8 16.114 8 16C8 9.37258 13.3726 4 20 4Z" fill="#125DE6"/>
   </g>
-  <text class="lbl node-ttl" x="384" y="198" text-anchor="middle" dominant-baseline="central">Floating IP</text>
+  <text class="lbl node-ttl" x="384" y="218" text-anchor="middle" dominant-baseline="central">Floating IP</text>
 
   <!-- Arrow: Floating IP → Load Balancer -->
-  <line x1="384" y1="222" x2="384" y2="250" stroke="#8B8B8B" stroke-width="2" marker-end="url(#ar-gray)"/>
+  <line x1="384" y1="242" x2="384" y2="270" stroke="#8B8B8B" stroke-width="2" marker-end="url(#ar-gray)"/>
 
   <!-- Load Balancer -->
-  <rect x="294" y="258" width="180" height="88" rx="6" fill="#125DE6"/>
-  <circle cx="384" cy="286" r="20" fill="#FFFFFF"/>
-  <g transform="translate(372, 274) scale(0.6)">
+  <rect x="294" y="278" width="180" height="88" rx="6" fill="#125DE6"/>
+  <circle cx="384" cy="306" r="20" fill="#FFFFFF"/>
+  <g transform="translate(372, 294) scale(0.6)">
     <path d="M24 4C25.1046 4 26 4.89543 26 6V14C26 15.1046 25.1046 16 24 16H22V20H34V26.5361C35.1954 27.2278 36 28.5196 36 30C36 32.2091 34.2091 34 32 34C29.7909 34 28 32.2091 28 30C28 28.5196 28.8046 27.2278 30 26.5361V24H22V26.5361C23.1954 27.2278 24 28.5196 24 30C24 32.2091 22.2091 34 20 34C17.7909 34 16 32.2091 16 30C16 28.5196 16.8046 27.2278 18 26.5361V24H10V26.5361C11.1954 27.2278 12 28.5196 12 30C12 32.2091 10.2091 34 8 34C5.79086 34 4 32.2091 4 30C4 28.5196 4.80464 27.2278 6 26.5361V20H18V16H16C14.8954 16 14 15.1046 14 14V6C14 4.89543 14.8954 4 16 4H24Z" fill="#125DE6"/>
   </g>
-  <text class="lbl node-ttl" x="384" y="326" text-anchor="middle" dominant-baseline="central">Load Balancer</text>
+  <text class="lbl node-ttl" x="384" y="346" text-anchor="middle" dominant-baseline="central">Load Balancer</text>
 
   <!-- Arrow: Load Balancer → Scaling Group -->
-  <line x1="384" y1="350" x2="384" y2="388" stroke="#8B8B8B" stroke-width="2" marker-end="url(#ar-gray)"/>
-  <text class="lbl edge-lbl" x="414" y="374">트래픽 분산</text>
+  <line x1="384" y1="370" x2="384" y2="408" stroke="#8B8B8B" stroke-width="2" marker-end="url(#ar-gray)"/>
+  <text class="lbl edge-lbl" x="414" y="394">트래픽 분산</text>
 
   <!-- 스케일링 그룹 컨테이너 -->
-  <rect x="134" y="398" width="500" height="174" rx="6" fill="#E7F2FF"/>
-  <text class="lbl area-ttl" x="384" y="420" text-anchor="middle" dominant-baseline="central">Scaling Group</text>
+  <rect x="134" y="418" width="500" height="174" rx="6" fill="#E7F2FF"/>
+  <text class="lbl area-ttl" x="384" y="440" text-anchor="middle" dominant-baseline="central">Scaling Group</text>
 
-  <rect x="160" y="434" width="448" height="36" rx="6" fill="#FFFFFF"/>
-  <text class="lbl node-sub" x="384" y="452" text-anchor="middle" dominant-baseline="central">인스턴스 1</text>
+  <rect x="160" y="454" width="448" height="36" rx="6" fill="#FFFFFF"/>
+  <text class="lbl node-sub" x="384" y="472" text-anchor="middle" dominant-baseline="central">인스턴스 1</text>
 
-  <rect x="160" y="478" width="448" height="36" rx="6" fill="#FFFFFF"/>
-  <text class="lbl node-sub" x="384" y="496" text-anchor="middle" dominant-baseline="central">인스턴스 2</text>
+  <rect x="160" y="498" width="448" height="36" rx="6" fill="#FFFFFF"/>
+  <text class="lbl node-sub" x="384" y="516" text-anchor="middle" dominant-baseline="central">인스턴스 2</text>
 
-  <rect x="160" y="522" width="448" height="36" rx="6" fill="none" stroke="#125DE6" stroke-width="2" stroke-dasharray="6,4"/>
-  <text class="lbl node-sub" x="384" y="540" text-anchor="middle" dominant-baseline="central" fill="#125DE6">인스턴스 3(자동 생성·멤버 자동 등록)</text>
+  <rect x="160" y="542" width="448" height="36" rx="6" fill="none" stroke="#125DE6" stroke-width="2" stroke-dasharray="6,4"/>
+  <text class="lbl node-sub" x="384" y="560" text-anchor="middle" dominant-baseline="central" fill="#125DE6">인스턴스 3(자동 생성·멤버 자동 등록)</text>
 
   <!-- Auto Scale → 인스턴스 3 (증설·감축) -->
-  <path d="M 384 600 L 384 576" stroke="#125DE6" stroke-width="2" stroke-dasharray="6,4" fill="none" marker-end="url(#ar-blue)"/>
-  <text class="lbl edge-lbl" x="398" y="594">증설·감축</text>
+  <path d="M 384 620 L 384 596" stroke="#125DE6" stroke-width="2" stroke-dasharray="6,4" fill="none" marker-end="url(#ar-blue)"/>
+  <text class="lbl edge-lbl" x="398" y="614">증설·감축</text>
 
   <!-- Auto Scale -->
-  <rect x="289" y="608" width="190" height="64" rx="6" fill="#125DE6"/>
-  <circle cx="334" cy="640" r="20" fill="#FFFFFF"/>
-  <g transform="translate(322, 628) scale(0.6)">
+  <rect x="289" y="628" width="190" height="64" rx="6" fill="#125DE6"/>
+  <circle cx="334" cy="660" r="20" fill="#FFFFFF"/>
+  <g transform="translate(322, 648) scale(0.6)">
     <path d="M17.8994 24.8281L13.3633 29.3633L18 34H6V22L10.5352 26.5352L15.0713 22L17.8994 24.8281ZM34 34H22L26.5859 29.4141L22 24.8281L24.8281 22L29.4141 26.5859L34 22V34ZM13.4141 10.5859L17.8994 15.0713L15.0713 17.8994L10.5859 13.4141L6 18V6H18L13.4141 10.5859ZM34 18L29.3633 13.3633L24.8281 17.8994L22 15.0713L26.5352 10.5352L22 6H34V18Z" fill="#125DE6"/>
   </g>
-  <text class="lbl node-ttl" x="407" y="640" text-anchor="middle" dominant-baseline="central">Auto Scale</text>
+  <text class="lbl node-ttl" x="407" y="660" text-anchor="middle" dominant-baseline="central">Auto Scale</text>
 
   <!-- 하단 설명 -->
-  <text class="lbl edge-lbl" x="384" y="692" text-anchor="middle">평균 CPU 사용률이 70% 초과로 1분 지속되면 증설, 30% 미만으로 1분 지속되면 감축</text>
+  <text class="lbl edge-lbl" x="384" y="722" text-anchor="middle">평균 CPU 사용률이 70% 초과로 1분 지속되면 증설, 30% 미만으로 1분 지속되면 감축</text>
 </svg>
