@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" font-family="'Pretendard', sans-serif" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard', sans-serif" role="img" aria-labelledby="title desc" viewBox="0 0 768 768" width="768" height="768">
+  <rect width="768" height="768" fill="#F7F7F7"/>
+  <g transform="scale(1.28)">
   <title id="title">게임 클라이언트, 게임 서버, Gamebase가 미소비 결제 건을 조회하고 재처리하는 순서</title>
   <desc id="desc">게임 클라이언트는 SDK로, 게임 서버는 Server API로 Gamebase에서 미소비 목록을 조회합니다. 클라이언트는 paymentSeq와 purchaseToken을 게임 서버에 전달하고, 게임 서버는 결제 내역을 검증한 뒤 아이템을 지급하고 DB에 기록한 다음 Consume API로 소비 처리를 완료합니다.</desc>
-  <rect width="600" height="600" fill="#F7F7F7"/>
+  
   <!-- 상단 참가자 -->
   <circle cx="70" cy="50" r="26" fill="#FFFFFF"/>
   <g transform="translate(52.6, 32.6) scale(0.6)"><circle cx="29" cy="17" r="10" fill="#C8CCD4"/><path fill-rule="evenodd" clip-rule="evenodd" d="M50 50C50 37.2174 40.598 29 29 29C17.402 29 8 37.2174 8 50H50Z" fill="#C8CCD4"/></g>
@@ -56,4 +58,5 @@
   <text x="70" y="572" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#2D2D2D">게임 클라이언트</text>
   <text x="300" y="572" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#2D2D2D">게임 서버</text>
   <text x="530" y="572" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#2D2D2D">Gamebase</text>
+  </g>
 </svg>

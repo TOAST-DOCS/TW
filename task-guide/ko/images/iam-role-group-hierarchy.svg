@@ -1,6 +1,8 @@
-<svg viewBox="0 0 600 302" xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard', sans-serif" viewBox="0 0 768 387" width="768" height="387">
+  <rect width="768" height="387" fill="#F7F7F7"/>
+  <g transform="scale(1.28)">
   <!-- 캔버스 배경 -->
-  <rect x="0" y="0" width="600" height="302" fill="#F7F7F7"/>
+  
 
   <g transform="translate(0,0)">
     <!-- 프로젝트 영역 (그룹 컨테이너) -->
@@ -50,5 +52,6 @@
     <circle cx="475" cy="230" r="26" fill="#FFFFFF"/>
     <g transform="translate(457.6,212.6) scale(0.6)"><circle cx="29" cy="17" r="10" fill="#C8CCD4"/><path fill-rule="evenodd" clip-rule="evenodd" d="M50 50C50 37.2174 40.598 29 29 29C17.402 29 8 37.2174 8 50H50Z" fill="#C8CCD4"/></g>
     <text x="475" y="270" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2D2D2D">멤버 C</text>
+  </g>
   </g>
 </svg>

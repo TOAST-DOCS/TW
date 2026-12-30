@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="_레이어_1" data-name="레이어_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 600 784.97">
+<svg id="_레이어_1" data-name="레이어_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 768 1005" width="768" height="1005">
+  <rect width="768" height="1005" rx="15.85" fill="#F7F7F7"/>
+  <g transform="scale(1.28)">
   <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
   <defs>
     <style>
@@ -20,7 +22,7 @@
       }
 
       .st1, .st9 {
-        font-family: Pretendard-Regular-KSCpc-EUC-H, Pretendard;
+        font-family: 'Pretendard', sans-serif;
       }
 
       .st10, .st5, .st7 {
@@ -42,7 +44,7 @@
 
       .st3, .st8 {
         fill: #2d2d2d;
-        font-family: Pretendard-SemiBold-KSCpc-EUC-H, Pretendard;
+        font-family: 'Pretendard', sans-serif;
         font-weight: 600;
       }
 
@@ -56,7 +58,7 @@
       }
 
       .st4, .st5, .st7 {
-        font-family: Pretendard-Bold-KSCpc-EUC-H, Pretendard;
+        font-family: 'Pretendard', sans-serif;
         font-weight: 700;
       }
 
@@ -74,7 +76,7 @@
       }
 
       .st9 {
-        font-size: 8px;
+        font-size: 11px;
       }
 
       .st16 {
@@ -82,7 +84,7 @@
       }
     </style>
   </defs>
-  <rect class="st16" width="600" height="784.97" rx="15.85" ry="15.85"/>
+  
   <rect class="st6" x="29.6" y="165.83" width="540.8" height="593" rx="10.2" ry="10.2"/>
   <path class="st13" d=""/>
   <path class="st13" d=""/>
@@ -215,4 +217,5 @@
   </g>
   <rect class="st2" x="297.49" y="120.12" width="41.69" height="12.97" rx="6.49" ry="6.49"/>
   <text class="st9" transform="translate(304.95 129.23)"><tspan x="0" y="0">SSH 22</tspan></text>
+  </g>
 </svg>

@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 580" width="600" height="580" font-family="'Pretendard', sans-serif" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard', sans-serif" role="img" aria-labelledby="title desc" viewBox="0 0 768 742" width="768" height="742">
+  <rect width="768" height="742" fill="#F7F7F7"/>
+  <g transform="scale(1.28)">
   <title id="title">SSH 접속 실패 원인 판단 흐름</title>
   <desc id="desc">오류 메시지 유형으로 먼저 나누고, 키페어와 계정 일치 여부와 인스턴스 부팅 상태를 확인해 원인 1부터 원인 4까지 좁히는 흐름입니다.</desc>
-  <rect width="600" height="580" fill="#F7F7F7"/>
+  
 
   <!-- 증상 -->
   <rect x="200" y="28" width="200" height="40" rx="6" fill="#646464"/>
@@ -86,4 +88,5 @@
   <text x="134" y="558" dominant-baseline="central" font-size="11" fill="#2D2D2D">판단</text>
   <rect x="172" y="551" width="14" height="14" rx="3" fill="#125DE6"/>
   <text x="192" y="558" dominant-baseline="central" font-size="11" fill="#2D2D2D">원인과 해결</text>
+  </g>
 </svg>

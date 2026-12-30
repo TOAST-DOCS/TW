@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 600 498" font-family="'Pretendard', sans-serif">
-  <rect y="10" width="600" height="498" rx="12" fill="#F7F7F7"/>
+<svg xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard', sans-serif" viewBox="0 0 768 650" width="768" height="650">
+  <rect width="768" height="650" rx="12" fill="#F7F7F7"/>
+  <g transform="scale(1.28)">
   <g transform="translate(0, 40)">
     <!-- ===== VPC 영역 ===== -->
     <rect x="20" y="122" width="560" height="326" rx="8" fill="#E7F2FF"/>
@@ -74,4 +75,5 @@
   <circle cx="510" cy="104" r="26" fill="#FFFFFF"/>
   <g transform="translate(498, 92) scale(0.6)"><path fill-rule="evenodd" clip-rule="evenodd" d="M21.725 6.73489C21.5492 6.43012 21.2962 6.17709 20.9914 6.00135C20.0346 5.44959 18.8116 5.77801 18.2598 6.73489L4.2674 31.0009C4.09222 31.3048 4 31.6493 4 32C4 33.1046 4.89543 34 6 34H33.9848C34.3355 34 34.68 33.9078 34.9838 33.7326C35.9407 33.1808 36.2691 31.9578 35.7174 31.0009L21.725 6.73489ZM17.9926 16V24H21.9926V16H17.9926ZM17.9926 30V26H21.9926V30H17.9926Z" fill="#125DE6"/></g>
   <text x="510" y="142" text-anchor="middle" dominant-baseline="central" fill="#2D2D2D" font-size="13">Log &amp; Crash Search</text>
+  </g>
 </svg>

@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 820" width="600" height="820" font-family="'Pretendard', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard', sans-serif" viewBox="0 0 768 1050" width="768" height="1050">
+  <rect width="768" height="1050" fill="#F7F7F7"/>
+  <g transform="scale(1.28)">
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
       <path d="M0,0 L8,3 L0,6 Z" fill="#8B8B8B"/>
     </marker>
   </defs>
 
-  <rect width="600" height="820" fill="#F7F7F7"/>
+  
 
   <!-- ===== 증상 ===== -->
   <rect x="70" y="24" width="240" height="36" rx="6" fill="#646464"/>
@@ -98,4 +100,5 @@
   <text x="180" y="787" dominant-baseline="central" font-size="11" fill="#2D2D2D">판단</text>
   <rect x="225" y="780" width="14" height="14" rx="3" fill="#125DE6"/>
   <text x="245" y="787" dominant-baseline="central" font-size="11" fill="#2D2D2D">해결</text>
+  </g>
 </svg>

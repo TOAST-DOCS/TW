@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" font-family="'Pretendard', sans-serif">
-  <rect width="600" height="440" rx="12" fill="#F7F7F7"/>
+<svg xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard', sans-serif" viewBox="0 0 768 563" width="768" height="563">
+  <rect width="768" height="563" rx="12" fill="#F7F7F7"/>
+  <g transform="scale(1.28)">
 
   <g transform="translate(0, 10)">
     <!-- ===== 상단 참가자 ===== -->
@@ -59,5 +60,6 @@
     <text x="80" y="410" text-anchor="middle" fill="#2D2D2D" font-size="13" font-weight="600">사용자</text>
     <text x="300" y="410" text-anchor="middle" fill="#2D2D2D" font-size="13" font-weight="600">인증 서버</text>
     <text x="510" y="410" text-anchor="middle" fill="#2D2D2D" font-size="11" font-weight="600">Secure Key Manager</text>
+  </g>
   </g>
 </svg>

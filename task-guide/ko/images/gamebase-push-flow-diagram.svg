@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 690" width="600" height="690" font-family="'Pretendard', sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard', sans-serif" role="img" viewBox="0 0 768 883" width="768" height="883">
+  <rect width="768" height="883" fill="#F7F7F7"/>
+  <g transform="scale(1.28)">
   <title>Gamebase 푸시 메시지 발송 흐름</title>
   <desc>운영자가 Gamebase 콘솔에서 인증 정보를 등록하고(1), 게임 클라이언트가 로그인 후 푸시 토큰을 Gamebase에 등록합니다(2). 운영자가 Gamebase 콘솔에서 메시지를 발송하면(3) Gamebase가 토큰과 메시지를 NHN Cloud Push로 전달하고, NHN Cloud Push가 FCM을 거쳐 Android 디바이스에, APNs를 거쳐 iOS 디바이스에 메시지를 발송합니다(4).</desc>
   <defs>
@@ -7,7 +9,7 @@
     </marker>
   </defs>
 
-  <rect width="600" height="690" fill="#F7F7F7"/>
+  
 
   <!-- ===== 주체 ===== -->
   <!-- 운영자 -->
@@ -93,4 +95,5 @@
   <circle cx="383" cy="667" r="7" fill="#2D2D2D"/>
   <text x="383" y="667" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="bold" fill="#FFFFFF">1</text>
   <text x="396" y="667" dominant-baseline="central" font-size="11" fill="#2D2D2D">본문 단계</text>
+  </g>
 </svg>

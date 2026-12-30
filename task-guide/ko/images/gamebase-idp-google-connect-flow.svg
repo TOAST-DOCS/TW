@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" font-family="'Pretendard', sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard', sans-serif" role="img" viewBox="0 0 768 576" width="768" height="576">
+  <rect width="768" height="576" fill="#F7F7F7"/>
+  <g transform="scale(1.28)">
   <title>Gamebase Google IdP 연동 흐름</title>
   <desc>Google Cloud Console에서 OAuth 클라이언트를 발급하고(1), Gamebase 콘솔에 Client ID와 Secret Key를 인증 정보로 등록한 뒤(2), Unity SDK에서 Google 로그인 API를 호출하고(3), Gamebase 콘솔의 멤버 조회로 Google 계정 연결을 확인합니다(4).</desc>
   <defs>
@@ -7,7 +9,7 @@
     </marker>
   </defs>
 
-  <rect width="600" height="450" fill="#F7F7F7"/>
+  
 
   <!-- 1. Google Cloud Console -->
   <circle cx="165" cy="70" r="9" fill="#2D2D2D"/>
@@ -45,4 +47,5 @@
   <rect x="185" y="370" width="260" height="60" rx="6" fill="#125DE6"/>
   <text x="315" y="392" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="bold" fill="#FFFFFF">Gamebase 콘솔</text>
   <text x="315" y="410" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#FFFFFF">멤버 조회로 연동 확인</text>
+  </g>
 </svg>
