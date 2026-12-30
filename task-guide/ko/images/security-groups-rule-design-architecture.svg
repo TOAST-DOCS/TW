@@ -179,8 +179,8 @@
     <line class="st12" x1="425.92" y1="108.67" x2="425.92" y2="204.07"/>
     <polygon class="st2" points="421.93 202.9 425.92 209.81 429.91 202.9 421.93 202.9"/>
   </g>
-  <rect class="st2" x="136.27" y="137.05" width="93.73" height="12.97" rx="6.49" ry="6.49"/>
-  <text class="st9" transform="translate(143.9 146.17)"><tspan x="0" y="0">HTTP/HTTPS 80, 443</tspan></text>
+  <rect class="st2" x="123.14" y="137.05" width="120" height="12.97" rx="6.49" ry="6.49"/>
+  <text class="st9" transform="translate(183.14 146.17)" text-anchor="middle"><tspan x="0" y="0">HTTP/HTTPS 80, 443</tspan></text>
   <g>
     <line class="st12" x1="183.14" y1="352.67" x2="183.14" y2="406.55"/>
     <polygon class="st2" points="179.15 405.38 183.14 412.29 187.12 405.38 179.15 405.38"/>
