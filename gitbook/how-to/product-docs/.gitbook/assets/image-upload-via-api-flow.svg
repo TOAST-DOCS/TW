@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 444" width="600" height="444" font-family="'Pretendard', sans-serif" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard', sans-serif" role="img" aria-labelledby="title desc" viewBox="0 0 768 568" width="768" height="568">
+  <rect width="768" height="568" rx="12" fill="#F7F7F7"/>
+  <g transform="scale(1.28)">
   <title id="title">Image API로 외부 이미지 파일을 등록하고 콘솔에서 인스턴스를 생성해 부팅을 확인하는 흐름</title>
   <desc id="desc">사용자가 인증 서버에서 토큰을 발급받아 Image API로 빈 이미지를 만들고 파일을 업로드한 뒤, 콘솔에서 이미지 속성을 설정하고 인스턴스를 생성해 부팅을 확인하는 시퀀스 다이어그램</desc>
-  <rect width="600" height="444" rx="12" fill="#F7F7F7"/>
+  
   <g transform="translate(0, 10)">
     <!-- ===== 상단 참가자 ===== -->
     <!-- 사용자 -->
@@ -75,5 +77,6 @@
     <text x="100" y="368" fill="#444444" font-size="12">부팅 확인(스크린숏 보기)</text>
     <line x1="540" y1="386" x2="68" y2="386" stroke="#8B8B8B" stroke-width="1.5"/>
     <polygon points="70,382.5 60,386 70,389.5" fill="#8B8B8B"/>
+  </g>
   </g>
 </svg>

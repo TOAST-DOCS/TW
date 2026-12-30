@@ -1,11 +1,12 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 332" font-family="'Pretendard', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard', sans-serif" viewBox="0 0 768 425" width="768" height="425">
+  <rect width="768" height="425" rx="12" fill="#F7F7F7"/>
+  <g transform="scale(1.28)">
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
       <path d="M0,0 L8,4 L0,8 Z" fill="#8B8B8B"/>
     </marker>
   </defs>
-  <rect width="600" height="332" rx="12" fill="#F7F7F7"/>
+  
   <g transform="translate(2, 0)">
     <!-- NHN Cloud 영역 -->
     <rect x="16" y="16" width="464" height="300" rx="8" fill="#E7F2FF"/>
@@ -68,5 +69,6 @@
     </g>
     <text x="548" y="213" text-anchor="middle" font-size="13" font-weight="600" fill="#2D2D2D">알림 수신자</text>
     <text x="548" y="229" text-anchor="middle" font-size="12" fill="#8B8B8B">이메일·SMS</text>
+  </g>
   </g>
 </svg>

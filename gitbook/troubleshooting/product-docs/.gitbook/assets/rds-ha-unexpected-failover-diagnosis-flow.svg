@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" height="340" font-family="'Pretendard', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard', sans-serif" viewBox="0 0 768 435" width="768" height="435">
+  <rect width="768" height="435" fill="#F7F7F7"/>
+  <g transform="scale(1.28)">
   <!-- 배경 -->
-  <rect width="600" height="340" fill="#F7F7F7"/>
+  
 
   <!-- 전체 콘텐츠 가운데 정렬 -->
   <g transform="translate(38, 5)">
@@ -67,5 +69,5 @@
     <text x="457" y="270" fill="#444444" font-size="11">미해결 시</text>
 
   </g>
-
+  </g>
 </svg>
