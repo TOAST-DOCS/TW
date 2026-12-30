@@ -185,37 +185,37 @@
     <line class="st12" x1="183.14" y1="352.67" x2="183.14" y2="406.55"/>
     <polygon class="st2" points="179.15 405.38 183.14 412.29 187.12 405.38 179.15 405.38"/>
   </g>
-  <rect class="st2" x="157.83" y="368.86" width="49.88" height="12.97" rx="6.49" ry="6.49"/>
-  <text class="st9" transform="translate(164.63 377.98)"><tspan x="0" y="0">TCP 8080</tspan></text>
+  <rect class="st2" x="150.77" y="368.86" width="64" height="12.97" rx="6.49" ry="6.49"/>
+  <text class="st9" transform="translate(182.77 377.98)" text-anchor="middle"><tspan x="0" y="0">TCP 8080</tspan></text>
   <g>
     <line class="st12" x1="418.3" y1="352.7" x2="418.3" y2="583.43"/>
     <polygon class="st2" points="414.31 582.27 418.3 589.17 422.29 582.27 414.31 582.27"/>
   </g>
-  <rect class="st2" x="397.46" y="457.75" width="41.69" height="12.97" rx="6.49" ry="6.49"/>
-  <text class="st9" transform="translate(404.92 466.87)"><tspan x="0" y="0">SSH 22</tspan></text>
+  <rect class="st2" x="391.31" y="457.75" width="54" height="12.97" rx="6.49" ry="6.49"/>
+  <text class="st9" transform="translate(418.31 466.87)" text-anchor="middle"><tspan x="0" y="0">SSH 22</tspan></text>
   <g>
     <polyline class="st12" points="244.66 213.58 244.66 126.96 407.47 126.96 407.47 108.92"/>
     <polygon class="st2" points="248.64 212.41 244.66 219.32 240.67 212.41 248.64 212.41"/>
   </g>
-  <rect class="st2" x="405.08" y="141.37" width="41.69" height="12.97" rx="6.49" ry="6.49"/>
-  <text class="st9" transform="translate(412.54 150.48)"><tspan x="0" y="0">SSH 22</tspan></text>
+  <rect class="st2" x="398.93" y="141.37" width="54" height="12.97" rx="6.49" ry="6.49"/>
+  <text class="st9" transform="translate(425.93 150.48)" text-anchor="middle"><tspan x="0" y="0">SSH 22</tspan></text>
   <g>
     <polyline class="st12" points="418.43 382.56 310.71 382.56 310.71 406.53"/>
     <polygon class="st2" points="306.72 405.36 310.71 412.27 314.7 405.36 306.72 405.36"/>
   </g>
-  <rect class="st2" x="345.27" y="375.94" width="41.69" height="12.97" rx="6.49" ry="6.49"/>
-  <text class="st9" transform="translate(352.73 385.06)"><tspan x="0" y="0">SSH 22</tspan></text>
+  <rect class="st2" x="339.12" y="375.94" width="54" height="12.97" rx="6.49" ry="6.49"/>
+  <text class="st9" transform="translate(366.12 385.06)" text-anchor="middle"><tspan x="0" y="0">SSH 22</tspan></text>
   <g>
     <polyline class="st12" points="242.08 545.9 242.08 668.08 281.58 668.08"/>
     <polygon class="st2" points="280.41 672.07 287.32 668.08 280.41 664.09 280.41 672.07"/>
   </g>
-  <rect class="st2" x="217.88" y="598.8" width="49.88" height="12.97" rx="6.49" ry="6.49"/>
-  <text class="st9" transform="translate(224.67 607.92)"><tspan x="0" y="0">TCP 3306</tspan></text>
+  <rect class="st2" x="210.82" y="598.8" width="64" height="12.97" rx="6.49" ry="6.49"/>
+  <text class="st9" transform="translate(242.82 607.92)" text-anchor="middle"><tspan x="0" y="0">TCP 3306</tspan></text>
   <g>
     <polyline class="st11" points="102.18 278.05 69.04 278.05 69.04 700.9 280.44 700.9"/>
     <polygon class="st15" points="279.27 704.89 286.18 700.9 279.27 696.92 279.27 704.89"/>
   </g>
-  <rect class="st2" x="297.49" y="120.12" width="41.69" height="12.97" rx="6.49" ry="6.49"/>
-  <text class="st9" transform="translate(304.95 129.23)"><tspan x="0" y="0">SSH 22</tspan></text>
+  <rect class="st2" x="291.34" y="120.12" width="54" height="12.97" rx="6.49" ry="6.49"/>
+  <text class="st9" transform="translate(318.34 129.23)" text-anchor="middle"><tspan x="0" y="0">SSH 22</tspan></text>
   </g>
 </svg>
