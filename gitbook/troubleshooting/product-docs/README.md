@@ -22,13 +22,11 @@ description: >-
 
 ## 찾는 증상이 없다면
 
-찾는 증상과 관련된 서비스 사양이나 자세한 API 정보는 [**NHN Cloud 사용자 가이드**](https://docs.nhncloud.com/ko/nhncloud/ko/overview/)에서 확인할 수 있습니다.
-
-그래도 해결되지 않는다면 [**문의하기**](https://www.nhncloud.com/kr/support/inquiry)로 알려주세요.
+찾는 증상과 관련된 서비스 사양이나 자세한 API 정보는 [**NHN Cloud 사용자 가이드**](https://docs.nhncloud.com/ko/nhncloud/ko/overview/)에서 확인할 수 있습니다. 그래도 해결되지 않는다면 [**문의하기**](https://www.nhncloud.com/kr/support/inquiry)로 알려주세요.
 
 ## 문의하기 전 확인하세요
 
 * [x] 리전과 프로젝트 — 작업 중인 리소스의 리전과 프로젝트를 확인하세요. 같은 리전이라도 프로젝트가 다르면 리소스가 보이지 않을 수 있습니다.
 * [x] 권한 _—_ 계정에 작업 권한이 있는지 확인하세요.
-* [x] 쿼터 — 프로젝트의 쿼터가 남아있는지 확인하세요.
+* [x] 쿼터 — 프로젝트의 쿼터가 남아 있는지 확인하세요.
 * [x] 공지 사항 — 점검이나 장애 안내가 있는지 확인하세요.
